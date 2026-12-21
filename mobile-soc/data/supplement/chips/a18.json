@@ -1,0 +1,77 @@
+{
+  "slug": "a18",
+  "name": "A18",
+  "provenance": {
+    "year": "2024.09",
+    "devices": "Apple iPhone 16 / 16 Plus",
+    "missing": "单核 (INT/FP)",
+    "source": "Notebookcheck Lab (iPhone 16 零售机评测, 2026.12)",
+    "url": "https://www.notebookcheck.net/Apple-A18-Processor-Benchmarks-and-Specs.891555.0.html",
+    "evidence": "Notebookcheck 实测：GB6.7 单核中位 3338 (A18 Pro 为 3479，95.9%)、GB7.0 单核 2804 (A18 Pro 为 3038，92.3%)；同为 TSMC N3E 4.04GHz P 核 + 2.42GHz E 核，SLC 12MB vs 24MB。",
+    "method": "基于同代同频 A18 Pro 实测 SPEC26 核心点，按 Notebookcheck 双版本单核几何均值比 (0.941×) 及本库 A18/A18 Pro 既有 GB6 峰值功耗比 (11.03W/11.86W = 0.930×) 标定。"
+  },
+  "curves": [
+    {
+      "id": "supp-a18-int-0",
+      "test": "INT",
+      "meta": {
+        "suite": "INT",
+        "coreGroup": "super",
+        "coreName": "A18 P-Core (第三方标定)",
+        "thirdParty": true,
+        "source": "Notebookcheck Lab (iPhone 16 零售机评测, 2026.12)",
+        "url": "https://www.notebookcheck.net/Apple-A18-Processor-Benchmarks-and-Specs.891555.0.html"
+      },
+      "points": [
+        [1.61, 3.3406],
+        [6.5001, 6.5211]
+      ]
+    },
+    {
+      "id": "supp-a18-int-1",
+      "test": "INT",
+      "meta": {
+        "suite": "INT",
+        "coreGroup": "medium",
+        "coreName": "A18 E-Core (第三方标定)",
+        "thirdParty": true,
+        "source": "Notebookcheck Lab (iPhone 16 零售机评测, 2026.12)",
+        "url": "https://www.notebookcheck.net/Apple-A18-Processor-Benchmarks-and-Specs.891555.0.html"
+      },
+      "points": [
+        [0.58, 2.0514]
+      ]
+    },
+    {
+      "id": "supp-a18-fp-2",
+      "test": "FP",
+      "meta": {
+        "suite": "FP",
+        "coreGroup": "super",
+        "coreName": "A18 P-Core (第三方标定)",
+        "thirdParty": true,
+        "source": "Notebookcheck Lab (iPhone 16 零售机评测, 2026.12)",
+        "url": "https://www.notebookcheck.net/Apple-A18-Processor-Benchmarks-and-Specs.891555.0.html"
+      },
+      "points": [
+        [1.98, 4.5733],
+        [7.84, 8.7795]
+      ]
+    },
+    {
+      "id": "supp-a18-fp-3",
+      "test": "FP",
+      "meta": {
+        "suite": "FP",
+        "coreGroup": "medium",
+        "coreName": "A18 E-Core (第三方标定)",
+        "thirdParty": true,
+        "source": "Notebookcheck Lab (iPhone 16 零售机评测, 2026.12)",
+        "url": "https://www.notebookcheck.net/Apple-A18-Processor-Benchmarks-and-Specs.891555.0.html"
+      },
+      "points": [
+        [0.73, 2.616]
+      ]
+    }
+  ]
+}

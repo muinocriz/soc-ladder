@@ -1,0 +1,127 @@
+{
+  "slug": "kirin-9030s",
+  "name": "麒麟 9030S",
+  "provenance": {
+    "year": "2025.11",
+    "devices": "Huawei Mate 80 系列衍生版",
+    "missing": "单核 (INT/FP)、多核 GB6",
+    "source": "Notebookcheck Lab (Kirin 9030 系列, 2026.12)",
+    "url": "https://www.notebookcheck.net/HiSilicon-Kirin-T93A-Processor-Benchmarks-and-Specs.1467913.0.html",
+    "evidence": "本库已有 GB7 (5407 分，为 9030 Pro 6802 的 79.5%) 与 SNL 实测点；Notebookcheck 同系降频版 T93A 实测 GB6.7 单核 1269 / GB7.0 单核 1114。",
+    "method": "单核按同系实测比 (0.92× 9030 Pro) 标定；GB6 由其既有 GB7 曲线按同架构 9030 Pro 的 GB6/GB7 实测比 (0.971×) 转换。"
+  },
+  "curves": [
+    {
+      "id": "supp-kirin-9030s-int-0",
+      "test": "INT",
+      "meta": {
+        "suite": "INT",
+        "coreGroup": "large",
+        "coreName": "Unknown",
+        "thirdParty": true,
+        "source": "Notebookcheck Lab (Kirin 9030 系列, 2026.12)",
+        "url": "https://www.notebookcheck.net/HiSilicon-Kirin-T93A-Processor-Benchmarks-and-Specs.1467913.0.html"
+      },
+      "points": [
+        [1.4688, 2.0976],
+        [4.5792, 3.358]
+      ]
+    },
+    {
+      "id": "supp-kirin-9030s-int-1",
+      "test": "INT",
+      "meta": {
+        "suite": "INT",
+        "coreGroup": "medium",
+        "coreName": "Unknown",
+        "thirdParty": true,
+        "source": "Notebookcheck Lab (Kirin 9030 系列, 2026.12)",
+        "url": "https://www.notebookcheck.net/HiSilicon-Kirin-T93A-Processor-Benchmarks-and-Specs.1467913.0.html"
+      },
+      "points": [
+        [0.9024, 1.6376],
+        [1.152, 1.84]
+      ]
+    },
+    {
+      "id": "supp-kirin-9030s-int-2",
+      "test": "INT",
+      "meta": {
+        "suite": "INT",
+        "coreGroup": "small",
+        "coreName": "Unknown",
+        "thirdParty": true,
+        "source": "Notebookcheck Lab (Kirin 9030 系列, 2026.12)",
+        "url": "https://www.notebookcheck.net/HiSilicon-Kirin-T93A-Processor-Benchmarks-and-Specs.1467913.0.html"
+      },
+      "points": [
+        [0.2688, 0.506],
+        [0.336, 0.644]
+      ]
+    },
+    {
+      "id": "supp-kirin-9030s-fp-3",
+      "test": "FP",
+      "meta": {
+        "suite": "FP",
+        "coreGroup": "large",
+        "coreName": "Unknown",
+        "thirdParty": true,
+        "source": "Notebookcheck Lab (Kirin 9030 系列, 2026.12)",
+        "url": "https://www.notebookcheck.net/HiSilicon-Kirin-T93A-Processor-Benchmarks-and-Specs.1467913.0.html"
+      },
+      "points": [
+        [1.8912, 3.0452],
+        [5.472, 4.692]
+      ]
+    },
+    {
+      "id": "supp-kirin-9030s-fp-4",
+      "test": "FP",
+      "meta": {
+        "suite": "FP",
+        "coreGroup": "medium",
+        "coreName": "Unknown",
+        "thirdParty": true,
+        "source": "Notebookcheck Lab (Kirin 9030 系列, 2026.12)",
+        "url": "https://www.notebookcheck.net/HiSilicon-Kirin-T93A-Processor-Benchmarks-and-Specs.1467913.0.html"
+      },
+      "points": [
+        [1.0752, 1.9596],
+        [1.3632, 2.1988]
+      ]
+    },
+    {
+      "id": "supp-kirin-9030s-fp-5",
+      "test": "FP",
+      "meta": {
+        "suite": "FP",
+        "coreGroup": "small",
+        "coreName": "Unknown",
+        "thirdParty": true,
+        "source": "Notebookcheck Lab (Kirin 9030 系列, 2026.12)",
+        "url": "https://www.notebookcheck.net/HiSilicon-Kirin-T93A-Processor-Benchmarks-and-Specs.1467913.0.html"
+      },
+      "points": [
+        [0.3072, 0.5796],
+        [0.384, 0.7176]
+      ]
+    },
+    {
+      "id": "supp-kirin-9030s-gb6-6",
+      "test": "GB6",
+      "meta": {
+        "suite": "GB6",
+        "coreGroup": null,
+        "coreName": "",
+        "thirdParty": true,
+        "source": "Notebookcheck Lab (Kirin 9030 系列, 2026.12)",
+        "url": "https://www.notebookcheck.net/HiSilicon-Kirin-T93A-Processor-Benchmarks-and-Specs.1467913.0.html"
+      },
+      "points": [
+        [4.4786, 4247.154],
+        [7.6538, 5250.197]
+      ]
+    }
+  ]
+}

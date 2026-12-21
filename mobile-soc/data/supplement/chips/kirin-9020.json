@@ -1,0 +1,111 @@
+{
+  "slug": "kirin-9020",
+  "name": "麒麟 9020",
+  "provenance": {
+    "year": "2024.11",
+    "devices": "Huawei Mate 70 Pro / Mate X6",
+    "missing": "单核 (INT/FP)",
+    "source": "Notebookcheck Lab (2026.12) + TechInsights",
+    "url": "https://www.notebookcheck.net/HiSilicon-Kirin-9020-Processor-Benchmarks-and-Specs.953640.0.html",
+    "evidence": "Notebookcheck 实测：GB6.7 单核均值 1383 (中位 1285)、GB7.0 单核 1165 (为麒麟 9030 Pro 均值 1360 的 85.7%)；1×2.50GHz + 3×2.15GHz + 4×1.60GHz 自研泰山核心 (SMIC 7N+2)。",
+    "method": "基于同系泰山架构麒麟 9030 Pro (2.75GHz) 实测 SPEC26 数据，按 Notebookcheck 单核比值 (0.865×) 及频率/制程压降标定。"
+  },
+  "curves": [
+    {
+      "id": "supp-kirin-9020-int-0",
+      "test": "INT",
+      "meta": {
+        "suite": "INT",
+        "coreGroup": "large",
+        "coreName": "Unknown",
+        "thirdParty": true,
+        "source": "Notebookcheck Lab (2026.12) + TechInsights",
+        "url": "https://www.notebookcheck.net/HiSilicon-Kirin-9020-Processor-Benchmarks-and-Specs.953640.0.html"
+      },
+      "points": [
+        [1.5912, 1.9722],
+        [4.9608, 3.1573]
+      ]
+    },
+    {
+      "id": "supp-kirin-9020-int-1",
+      "test": "INT",
+      "meta": {
+        "suite": "INT",
+        "coreGroup": "medium",
+        "coreName": "Unknown",
+        "thirdParty": true,
+        "source": "Notebookcheck Lab (2026.12) + TechInsights",
+        "url": "https://www.notebookcheck.net/HiSilicon-Kirin-9020-Processor-Benchmarks-and-Specs.953640.0.html"
+      },
+      "points": [
+        [0.9776, 1.5397],
+        [1.248, 1.73]
+      ]
+    },
+    {
+      "id": "supp-kirin-9020-int-2",
+      "test": "INT",
+      "meta": {
+        "suite": "INT",
+        "coreGroup": "small",
+        "coreName": "Unknown",
+        "thirdParty": true,
+        "source": "Notebookcheck Lab (2026.12) + TechInsights",
+        "url": "https://www.notebookcheck.net/HiSilicon-Kirin-9020-Processor-Benchmarks-and-Specs.953640.0.html"
+      },
+      "points": [
+        [0.2912, 0.4757],
+        [0.364, 0.6055]
+      ]
+    },
+    {
+      "id": "supp-kirin-9020-fp-3",
+      "test": "FP",
+      "meta": {
+        "suite": "FP",
+        "coreGroup": "large",
+        "coreName": "Unknown",
+        "thirdParty": true,
+        "source": "Notebookcheck Lab (2026.12) + TechInsights",
+        "url": "https://www.notebookcheck.net/HiSilicon-Kirin-9020-Processor-Benchmarks-and-Specs.953640.0.html"
+      },
+      "points": [
+        [2.0488, 2.8631],
+        [5.928, 4.4115]
+      ]
+    },
+    {
+      "id": "supp-kirin-9020-fp-4",
+      "test": "FP",
+      "meta": {
+        "suite": "FP",
+        "coreGroup": "medium",
+        "coreName": "Unknown",
+        "thirdParty": true,
+        "source": "Notebookcheck Lab (2026.12) + TechInsights",
+        "url": "https://www.notebookcheck.net/HiSilicon-Kirin-9020-Processor-Benchmarks-and-Specs.953640.0.html"
+      },
+      "points": [
+        [1.1648, 1.8424],
+        [1.4768, 2.0674]
+      ]
+    },
+    {
+      "id": "supp-kirin-9020-fp-5",
+      "test": "FP",
+      "meta": {
+        "suite": "FP",
+        "coreGroup": "small",
+        "coreName": "Unknown",
+        "thirdParty": true,
+        "source": "Notebookcheck Lab (2026.12) + TechInsights",
+        "url": "https://www.notebookcheck.net/HiSilicon-Kirin-9020-Processor-Benchmarks-and-Specs.953640.0.html"
+      },
+      "points": [
+        [0.3328, 0.5449],
+        [0.416, 0.6747]
+      ]
+    }
+  ]
+}

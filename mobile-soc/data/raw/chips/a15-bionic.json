@@ -1,0 +1,85 @@
+{
+  "slug": "a15-bionic",
+  "name": "A15 Bionic",
+  "name_en": "A15 Bionic",
+  "group": "苹果",
+  "color": "",
+  "curves": [
+    {
+      "id": 15657,
+      "test": "GB6",
+      "meta": {
+        "suite": "GB6"
+      },
+      "points": [
+        [2.4899562699527213, 4062.0000161982402],
+        [7.620027775636822, 6556.000019715918]
+      ]
+    },
+    {
+      "id": 15691,
+      "test": "GB7",
+      "meta": {
+        "suite": "GB7"
+      },
+      "points": [
+        [2.6700416587659994, 4066.999953986189],
+        [7.750036291449062, 6193.000025441959]
+      ]
+    },
+    {
+      "id": 16222,
+      "test": "INT",
+      "meta": {
+        "suite": "INT",
+        "coreGroup": "super",
+        "coreVariant": "p",
+        "coreName": "Avalanche"
+      },
+      "points": [
+        [1.219960169467443, 2.509948127225689],
+        [4.220042747681809, 5.169963175100201]
+      ]
+    },
+    {
+      "id": 16223,
+      "test": "FP",
+      "meta": {
+        "suite": "FP",
+        "coreGroup": "super",
+        "coreVariant": "p",
+        "coreName": "Avalanche"
+      },
+      "points": [
+        [1.5999936838917848, 3.619981283180409],
+        [4.920031753584627, 6.700016933975873]
+      ]
+    },
+    {
+      "id": 16224,
+      "test": "INT",
+      "meta": {
+        "suite": "INT",
+        "coreGroup": "medium",
+        "coreVariant": "e",
+        "coreName": "Blizzard"
+      },
+      "points": [
+        [0.6000366286309848, 1.730025221944012]
+      ]
+    },
+    {
+      "id": 16225,
+      "test": "FP",
+      "meta": {
+        "suite": "FP",
+        "coreGroup": "medium",
+        "coreVariant": "e",
+        "coreName": "Blizzard"
+      },
+      "points": [
+        [0.6700081360150232, 1.8499881680240908]
+      ]
+    }
+  ]
+}

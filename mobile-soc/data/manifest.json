@@ -1,0 +1,646 @@
+{
+  "schemaVersion": 1,
+  "referenceChip": "骁龙 8 Gen2",
+  "chipCount": 38,
+  "rawCurveCount": 200,
+  "supplementChipCount": 12,
+  "supplementCurveCount": 68,
+  "chips": [
+    {
+      "slug": "a20-pro",
+      "name": "A20 Pro",
+      "name_en": "A20 Pro",
+      "group": "苹果",
+      "color": "",
+      "rawTests": [
+        "FP",
+        "GB6",
+        "GB7",
+        "INT",
+        "SNL"
+      ],
+      "supplementTests": [],
+      "rawFile": "data/raw/chips/a20-pro.json",
+      "supplementFile": null
+    },
+    {
+      "slug": "a19-pro",
+      "name": "A19 Pro",
+      "name_en": "A19 Pro",
+      "group": "苹果",
+      "color": "",
+      "rawTests": [
+        "FP",
+        "GB6",
+        "GB7",
+        "INT",
+        "SNL"
+      ],
+      "supplementTests": [],
+      "rawFile": "data/raw/chips/a19-pro.json",
+      "supplementFile": null
+    },
+    {
+      "slug": "a19",
+      "name": "A19",
+      "name_en": "A19",
+      "group": "苹果",
+      "color": "",
+      "rawTests": [
+        "GB6",
+        "GB7",
+        "SNL"
+      ],
+      "supplementTests": [
+        "FP",
+        "INT"
+      ],
+      "rawFile": "data/raw/chips/a19.json",
+      "supplementFile": "data/supplement/chips/a19.json"
+    },
+    {
+      "slug": "a18-pro",
+      "name": "A18 Pro",
+      "name_en": "A18 Pro",
+      "group": "苹果",
+      "color": "",
+      "rawTests": [
+        "FP",
+        "GB6",
+        "GB7",
+        "INT",
+        "SNL"
+      ],
+      "supplementTests": [],
+      "rawFile": "data/raw/chips/a18-pro.json",
+      "supplementFile": null
+    },
+    {
+      "slug": "a18",
+      "name": "A18",
+      "name_en": "A18",
+      "group": "苹果",
+      "color": "",
+      "rawTests": [
+        "GB6",
+        "GB7",
+        "SNL"
+      ],
+      "supplementTests": [
+        "FP",
+        "INT"
+      ],
+      "rawFile": "data/raw/chips/a18.json",
+      "supplementFile": "data/supplement/chips/a18.json"
+    },
+    {
+      "slug": "a17-pro",
+      "name": "A17 Pro",
+      "name_en": "A17 Pro",
+      "group": "苹果",
+      "color": "",
+      "rawTests": [
+        "FP",
+        "GB6",
+        "GB7",
+        "INT",
+        "SNL"
+      ],
+      "supplementTests": [],
+      "rawFile": "data/raw/chips/a17-pro.json",
+      "supplementFile": null
+    },
+    {
+      "slug": "a16-bionic",
+      "name": "A16 Bionic",
+      "name_en": "A16 Bionic",
+      "group": "苹果",
+      "color": "",
+      "rawTests": [
+        "FP",
+        "GB6",
+        "GB7",
+        "INT"
+      ],
+      "supplementTests": [],
+      "rawFile": "data/raw/chips/a16-bionic.json",
+      "supplementFile": null
+    },
+    {
+      "slug": "a15-bionic",
+      "name": "A15 Bionic",
+      "name_en": "A15 Bionic",
+      "group": "苹果",
+      "color": "",
+      "rawTests": [
+        "FP",
+        "GB6",
+        "GB7",
+        "INT"
+      ],
+      "supplementTests": [],
+      "rawFile": "data/raw/chips/a15-bionic.json",
+      "supplementFile": null
+    },
+    {
+      "slug": "snapdragon-8-elite-extreme-gen-6",
+      "name": "骁龙 8 Elite Extreme Gen 6",
+      "name_en": "SnapDragon 8 Elite Extreme Gen 6",
+      "group": "高通",
+      "color": "",
+      "rawTests": [
+        "FP",
+        "GB6",
+        "GB7",
+        "INT",
+        "SNL"
+      ],
+      "supplementTests": [],
+      "rawFile": "data/raw/chips/snapdragon-8-elite-extreme-gen-6.json",
+      "supplementFile": null
+    },
+    {
+      "slug": "snapdragon-8-elite-gen-5",
+      "name": "骁龙 8 Elite Gen5",
+      "name_en": "Snapdragon 8 Elite Gen 5",
+      "group": "高通",
+      "color": "",
+      "rawTests": [
+        "FP",
+        "GB6",
+        "GB7",
+        "INT",
+        "SNL"
+      ],
+      "supplementTests": [],
+      "rawFile": "data/raw/chips/snapdragon-8-elite-gen-5.json",
+      "supplementFile": null
+    },
+    {
+      "slug": "snapdragon-8-elite",
+      "name": "骁龙 8 Elite",
+      "name_en": "Snapdragon 8 Elite",
+      "group": "高通",
+      "color": "",
+      "rawTests": [
+        "FP",
+        "GB6",
+        "GB7",
+        "INT",
+        "SNL"
+      ],
+      "supplementTests": [],
+      "rawFile": "data/raw/chips/snapdragon-8-elite.json",
+      "supplementFile": null
+    },
+    {
+      "slug": "snapdragon-8-gen-5",
+      "name": "骁龙 8 Gen5",
+      "name_en": "Snapdragon 8 Gen 5",
+      "group": "高通",
+      "color": "",
+      "rawTests": [
+        "GB6",
+        "SNL"
+      ],
+      "supplementTests": [
+        "FP",
+        "GB7",
+        "INT"
+      ],
+      "rawFile": "data/raw/chips/snapdragon-8-gen-5.json",
+      "supplementFile": "data/supplement/chips/snapdragon-8-gen-5.json"
+    },
+    {
+      "slug": "snapdragon-8s-gen-4",
+      "name": "骁龙 8s Gen4",
+      "name_en": "Snapdragon 8s Gen 4",
+      "group": "高通",
+      "color": "",
+      "rawTests": [
+        "GB6"
+      ],
+      "supplementTests": [
+        "FP",
+        "GB7",
+        "INT",
+        "SNL"
+      ],
+      "rawFile": "data/raw/chips/snapdragon-8s-gen-4.json",
+      "supplementFile": "data/supplement/chips/snapdragon-8s-gen-4.json"
+    },
+    {
+      "slug": "snapdragon-8-gen-3",
+      "name": "骁龙 8 Gen3",
+      "name_en": "Snapdragon 8 Gen 3",
+      "group": "高通",
+      "color": "",
+      "rawTests": [
+        "FP",
+        "GB6",
+        "GB7",
+        "INT",
+        "SNL"
+      ],
+      "supplementTests": [],
+      "rawFile": "data/raw/chips/snapdragon-8-gen-3.json",
+      "supplementFile": null
+    },
+    {
+      "slug": "snapdragon-8s-gen-3",
+      "name": "骁龙 8s Gen3",
+      "name_en": "Snapdragon 8s Gen 3",
+      "group": "高通",
+      "color": "",
+      "rawTests": [
+        "GB6",
+        "SNL"
+      ],
+      "supplementTests": [],
+      "rawFile": "data/raw/chips/snapdragon-8s-gen-3.json",
+      "supplementFile": null
+    },
+    {
+      "slug": "snapdragon-8-gen-2",
+      "name": "骁龙 8 Gen2",
+      "name_en": "Snapdragon 8 Gen 2",
+      "group": "高通",
+      "color": "",
+      "rawTests": [
+        "FP",
+        "GB6",
+        "GB7",
+        "INT",
+        "SNL"
+      ],
+      "supplementTests": [],
+      "rawFile": "data/raw/chips/snapdragon-8-gen-2.json",
+      "supplementFile": null
+    },
+    {
+      "slug": "snapdragon-8-plus-gen-1",
+      "name": "骁龙 8+ Gen1",
+      "name_en": "Snapdragon 8+ Gen 1",
+      "group": "高通",
+      "color": "",
+      "rawTests": [
+        "FP",
+        "GB6",
+        "INT",
+        "SNL"
+      ],
+      "supplementTests": [],
+      "rawFile": "data/raw/chips/snapdragon-8-plus-gen-1.json",
+      "supplementFile": null
+    },
+    {
+      "slug": "snapdragon-8-gen-1",
+      "name": "骁龙 8 Gen1",
+      "name_en": "Snapdragon 8 Gen 1",
+      "group": "高通",
+      "color": "",
+      "rawTests": [
+        "GB6",
+        "SNL"
+      ],
+      "supplementTests": [],
+      "rawFile": "data/raw/chips/snapdragon-8-gen-1.json",
+      "supplementFile": null
+    },
+    {
+      "slug": "snapdragon-888",
+      "name": "骁龙 888",
+      "name_en": "Snapdragon 888",
+      "group": "高通",
+      "color": "",
+      "rawTests": [
+        "GB6",
+        "SNL"
+      ],
+      "supplementTests": [],
+      "rawFile": "data/raw/chips/snapdragon-888.json",
+      "supplementFile": null
+    },
+    {
+      "slug": "dimensity-9600-pro",
+      "name": "天玑 9600 Pro",
+      "name_en": "Dimensity 9600 Pro",
+      "group": "联发科",
+      "color": "",
+      "rawTests": [
+        "FP",
+        "GB6",
+        "GB7",
+        "INT",
+        "SNL"
+      ],
+      "supplementTests": [],
+      "rawFile": "data/raw/chips/dimensity-9600-pro.json",
+      "supplementFile": null
+    },
+    {
+      "slug": "dimensity-9500",
+      "name": "天玑 9500",
+      "name_en": "Dimensity 9500",
+      "group": "联发科",
+      "color": "",
+      "rawTests": [
+        "FP",
+        "GB6",
+        "GB7",
+        "INT",
+        "SNL"
+      ],
+      "supplementTests": [],
+      "rawFile": "data/raw/chips/dimensity-9500.json",
+      "supplementFile": null
+    },
+    {
+      "slug": "dimensity-9400-plus",
+      "name": "天玑 9400+",
+      "name_en": "Dimensity 9400+",
+      "group": "联发科",
+      "color": "",
+      "rawTests": [
+        "GB6",
+        "GB7",
+        "SNL"
+      ],
+      "supplementTests": [
+        "FP",
+        "INT"
+      ],
+      "rawFile": "data/raw/chips/dimensity-9400-plus.json",
+      "supplementFile": "data/supplement/chips/dimensity-9400-plus.json"
+    },
+    {
+      "slug": "dimensity-9300-plus",
+      "name": "天玑 9300+",
+      "name_en": "Dimensity 9300+",
+      "group": "联发科",
+      "color": "",
+      "rawTests": [
+        "GB6",
+        "GB7",
+        "SNL"
+      ],
+      "supplementTests": [],
+      "rawFile": "data/raw/chips/dimensity-9300-plus.json",
+      "supplementFile": null
+    },
+    {
+      "slug": "dimensity-9200-plus",
+      "name": "天玑 9200+",
+      "name_en": "Dimensity 9200+",
+      "group": "联发科",
+      "color": "",
+      "rawTests": [
+        "GB6",
+        "SNL"
+      ],
+      "supplementTests": [],
+      "rawFile": "data/raw/chips/dimensity-9200-plus.json",
+      "supplementFile": null
+    },
+    {
+      "slug": "kirin-9030-pro",
+      "name": "麒麟 9030 Pro",
+      "name_en": "Kirin 9030 Pro",
+      "group": "华为",
+      "color": "",
+      "rawTests": [
+        "FP",
+        "GB6",
+        "GB7",
+        "INT",
+        "SNL"
+      ],
+      "supplementTests": [],
+      "rawFile": "data/raw/chips/kirin-9030-pro.json",
+      "supplementFile": null
+    },
+    {
+      "slug": "kirin-9020",
+      "name": "麒麟 9020",
+      "name_en": "Kirin 9020",
+      "group": "华为",
+      "color": "",
+      "rawTests": [
+        "GB6",
+        "GB7",
+        "SNL"
+      ],
+      "supplementTests": [
+        "FP",
+        "INT"
+      ],
+      "rawFile": "data/raw/chips/kirin-9020.json",
+      "supplementFile": "data/supplement/chips/kirin-9020.json"
+    },
+    {
+      "slug": "exynos-2600",
+      "name": "Exynos 2600",
+      "name_en": "Exynos 2600",
+      "group": "三星",
+      "color": "",
+      "rawTests": [
+        "GB6",
+        "SNL"
+      ],
+      "supplementTests": [
+        "FP",
+        "GB7",
+        "INT"
+      ],
+      "rawFile": "data/raw/chips/exynos-2600.json",
+      "supplementFile": "data/supplement/chips/exynos-2600.json"
+    },
+    {
+      "slug": "tensor-g6",
+      "name": "Tensor G6",
+      "name_en": "Tensor G6",
+      "group": "谷歌",
+      "color": "",
+      "rawTests": [
+        "FP",
+        "GB6",
+        "GB7",
+        "INT",
+        "SNL"
+      ],
+      "supplementTests": [],
+      "rawFile": "data/raw/chips/tensor-g6.json",
+      "supplementFile": null
+    },
+    {
+      "slug": "tensor-g5",
+      "name": "Tensor G5",
+      "name_en": "Tensor G5",
+      "group": "谷歌",
+      "color": "",
+      "rawTests": [
+        "GB6",
+        "GB7",
+        "SNL"
+      ],
+      "supplementTests": [
+        "FP",
+        "INT"
+      ],
+      "rawFile": "data/raw/chips/tensor-g5.json",
+      "supplementFile": "data/supplement/chips/tensor-g5.json"
+    },
+    {
+      "slug": "tensor-g4",
+      "name": "Tensor G4",
+      "name_en": "Tensor G4",
+      "group": "谷歌",
+      "color": "",
+      "rawTests": [
+        "GB6",
+        "GB7",
+        "SNL"
+      ],
+      "supplementTests": [
+        "FP",
+        "INT"
+      ],
+      "rawFile": "data/raw/chips/tensor-g4.json",
+      "supplementFile": "data/supplement/chips/tensor-g4.json"
+    },
+    {
+      "slug": "tensor-g3",
+      "name": "Tensor G3",
+      "name_en": "Tensor G3",
+      "group": "谷歌",
+      "color": "",
+      "rawTests": [
+        "GB6"
+      ],
+      "supplementTests": [],
+      "rawFile": "data/raw/chips/tensor-g3.json",
+      "supplementFile": null
+    },
+    {
+      "slug": "xring-o3-lpd6",
+      "name": "玄戒 O3 (LPD6)",
+      "name_en": "XRing O3 (LPD6)",
+      "group": "小米",
+      "color": "",
+      "rawTests": [
+        "FP",
+        "GB6",
+        "GB7",
+        "INT",
+        "SNL"
+      ],
+      "supplementTests": [],
+      "rawFile": "data/raw/chips/xring-o3-lpd6.json",
+      "supplementFile": null
+    },
+    {
+      "slug": "xring-o3-lpd5x",
+      "name": "玄戒 O3 (LPD5X)",
+      "name_en": "XRing O3 (LPD5X)",
+      "group": "小米",
+      "color": "",
+      "rawTests": [
+        "FP",
+        "GB6",
+        "GB7",
+        "INT",
+        "SNL"
+      ],
+      "supplementTests": [],
+      "rawFile": "data/raw/chips/xring-o3-lpd5x.json",
+      "supplementFile": null
+    },
+    {
+      "slug": "xring-o1",
+      "name": "玄戒 O1",
+      "name_en": "XRing O1",
+      "group": "小米",
+      "color": "",
+      "rawTests": [
+        "FP",
+        "GB6",
+        "GB7",
+        "INT",
+        "SNL"
+      ],
+      "supplementTests": [],
+      "rawFile": "data/raw/chips/xring-o1.json",
+      "supplementFile": null
+    },
+    {
+      "slug": "kirin-9050-pro",
+      "name": "麒麟 9050 Pro",
+      "name_en": "Kirin 9050 Pro",
+      "group": "华为",
+      "color": "",
+      "rawTests": [
+        "FP",
+        "GB7",
+        "INT",
+        "SNL"
+      ],
+      "supplementTests": [],
+      "rawFile": "data/raw/chips/kirin-9050-pro.json",
+      "supplementFile": null
+    },
+    {
+      "slug": "kirin-9030s",
+      "name": "麒麟 9030S",
+      "name_en": "Kirin 9030S",
+      "group": "华为",
+      "color": "",
+      "rawTests": [
+        "GB7",
+        "SNL"
+      ],
+      "supplementTests": [
+        "FP",
+        "GB6",
+        "INT"
+      ],
+      "rawFile": "data/raw/chips/kirin-9030s.json",
+      "supplementFile": "data/supplement/chips/kirin-9030s.json"
+    },
+    {
+      "slug": "kirin-9030",
+      "name": "麒麟 9030",
+      "name_en": "Kirin 9030",
+      "group": "华为",
+      "color": "",
+      "rawTests": [
+        "SNL"
+      ],
+      "supplementTests": [
+        "FP",
+        "GB6",
+        "GB7",
+        "INT"
+      ],
+      "rawFile": "data/raw/chips/kirin-9030.json",
+      "supplementFile": "data/supplement/chips/kirin-9030.json"
+    },
+    {
+      "slug": "dimensity-9400",
+      "name": "天玑 9400",
+      "name_en": "Dimensity 9400",
+      "group": "联发科",
+      "color": "",
+      "rawTests": [
+        "FP",
+        "INT"
+      ],
+      "supplementTests": [
+        "GB6",
+        "GB7",
+        "SNL"
+      ],
+      "rawFile": "data/raw/chips/dimensity-9400.json",
+      "supplementFile": "data/supplement/chips/dimensity-9400.json"
+    }
+  ]
+}

@@ -1,592 +1,156 @@
-<!DOCTYPE html>
-<html lang="zh-CN" data-theme="dark">
+<!doctype html>
+<html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Apple M1–M6 笔记本芯片天梯</title>
-<script>
-  try {
-    const stored = localStorage.getItem("apple-silicon-ladder-theme");
-    if (stored === "light" || stored === "dark") document.documentElement.dataset.theme = stored;
-  } catch {}
-</script>
-<style>
-  :root{
-    --bg:#0f1115; --panel:#171a21; --line:#262a33; --text:#e8eaf0; --muted:#8a90a0;
-    --accent:#4f8cff; --base:#f5b942;
-    --g1:#7c8796; --g2:#3fb68b; --g3:#9b7cf2; --g4:#4f8cff; --g5:#f06a8a; --g6:#f5b942;
-  }
-  *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--text);
-    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",sans-serif;
-    font-size:14px;line-height:1.45}
-  .wrap{max-width:980px;margin:0 auto;padding:24px 16px 48px}
-  h1{font-size:22px;margin:0 0 4px;font-weight:650;letter-spacing:.2px}
-  .gh{display:inline-flex;align-items:center;gap:6px;flex-shrink:0;color:var(--text);text-decoration:none;font-size:13px;
-      border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:6px 11px}
-  .gh:hover{border-color:var(--muted)}
-  .gh svg{width:16px;height:16px;fill:currentColor}
-  .sub{color:var(--muted);font-size:13px;margin-bottom:18px}
-  .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
-  .tabs{display:flex;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:3px}
-  .tabs button{background:none;border:0;color:var(--muted);padding:7px 16px;border-radius:7px;cursor:pointer;font-size:14px;font-weight:550}
-  .tabs button.on{background:var(--accent);color:#fff}
-  select{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:7px 10px;font-size:13px}
-  .basebox{margin-left:auto;font-size:13px;color:var(--muted)}
-  .basebox b{color:var(--base)}
-  .basebox button{margin-left:8px;background:none;border:1px solid var(--line);color:var(--muted);border-radius:7px;padding:4px 9px;cursor:pointer;font-size:12px}
-  .basebox button:hover{color:var(--text);border-color:var(--muted)}
-  .legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--muted);margin-bottom:12px}
-  .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
-  .list{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--panel)}
-  .row{display:grid;grid-template-columns:64px 42px minmax(150px,200px) 1fr;align-items:center;gap:10px;
-       padding:10px 14px;border-top:1px solid var(--line);transition:background .15s}
-  .bars{display:flex;flex-direction:column;gap:4px;min-width:0}
-  .m{display:grid;grid-template-columns:30px 1fr 96px;align-items:center;gap:8px;opacity:.6}
-  .m.on{opacity:1}
-  .m .lb{font-size:11.5px;color:var(--muted)}
-  .m.on .lb{color:var(--text);font-weight:600}
-  .m .track{height:10px}
-  .m.on .track{height:14px}
-  .m .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-size:12px}
-  .m .num b{font-size:13px}
-  .m.on .num b{font-size:15px}
-  .m .num span{color:var(--muted);font-size:11px;margin-left:5px}
-  .row:first-child{border-top:0}
-  .row:hover{background:#1c2029}
-  .row.isbase{background:rgba(245,185,66,.08);box-shadow:inset 3px 0 0 var(--base)}
-  .setb{font-size:12px;padding:4px 0;width:58px;border-radius:6px;border:1px solid var(--line);background:#11141a;color:var(--muted);cursor:pointer}
-  .setb:hover{color:var(--text);border-color:var(--accent)}
-  .row.isbase .setb{background:var(--base);border-color:var(--base);color:#1a1300;font-weight:650;cursor:default}
-  .rank{font-variant-numeric:tabular-nums;color:var(--muted);font-weight:600;text-align:center}
-  .rank.top{color:var(--text)}
-  .name{display:flex;flex-direction:column;min-width:0}
-  .name .chip{font-weight:650;font-size:15px;white-space:nowrap}
-  .name .chip small{font-weight:500;color:var(--muted);font-size:12px;margin-left:6px}
-  .name .dev{font-size:12px;color:var(--muted);line-height:1.35}
-  .track{height:20px;background:#11141a;border-radius:5px;position:relative;overflow:hidden}
-  .fill{height:100%;border-radius:5px;transition:width .35s ease}
-  .baseline{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--base);opacity:.85}
-  .val{text-align:right;font-variant-numeric:tabular-nums}
-  .val .idx{font-weight:700;font-size:16px}
-  .val .raw{font-size:11.5px;color:var(--muted)}
-  .est{color:var(--base);font-weight:600}
-  .notes{color:var(--muted);font-size:12px;margin-top:16px;line-height:1.7}
-  .notes b{color:var(--text);font-weight:600}
-  .loaderr{padding:22px 18px;color:var(--text);font-size:14px;line-height:1.7}
-  .loaderr .hint{color:var(--muted);font-size:12.5px;margin:6px 0 12px}
-  .loaderr code{background:#11141a;padding:1px 5px;border-radius:4px}
-  .pick{display:inline-block;background:var(--accent);color:#fff;border-radius:7px;padding:6px 14px;cursor:pointer;font-size:13px}
-  .judge{border:1px solid var(--line);border-radius:12px;background:var(--panel);margin-bottom:14px}
-  .judge summary{cursor:pointer;padding:12px 16px;font-weight:600;list-style:none;display:flex;align-items:center;gap:8px}
-  .judge summary::-webkit-details-marker{display:none}
-  .judge summary .caret{color:var(--muted);transition:transform .2s;display:inline-block}
-  .judge[open] summary .caret{transform:rotate(90deg)}
-  .judge summary .sm{color:var(--muted);font-weight:400;font-size:12px}
-  .jbody{padding:0 16px 16px;border-top:1px solid var(--line)}
-  .jform{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;margin-top:14px}
-  .jform label{display:flex;flex-direction:column;gap:5px;font-size:12px;color:var(--muted)}
-  .jform select{width:100%}
-  .juse{grid-column:1 / 3;display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px;color:var(--text)}
-  .juse label{flex-direction:row;align-items:center;gap:6px;color:var(--text);font-size:13px}
-  .jres{margin-top:14px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-  .jcell{background:#11141a;border:1px solid var(--line);border-radius:9px;padding:9px 10px}
-  .jcell .t{font-size:11.5px;color:var(--muted)}
-  .jcell .v{font-size:19px;font-weight:700;font-variant-numeric:tabular-nums;margin-top:2px}
-  .jcell .x{font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums}
-  .jcell .tag{display:inline-block;margin-top:5px;font-size:11px;padding:1px 7px;border-radius:10px;background:#232733;color:var(--muted)}
-  .tag.l1{background:rgba(79,140,255,.18);color:#8fb5ff}
-  .tag.l2{background:rgba(63,182,139,.2);color:#6fd9b1}
-  .tag.off{opacity:.55}
-  .verdict{margin-top:10px;padding:12px 14px;border-radius:10px;font-size:15px;font-weight:650;display:flex;flex-wrap:wrap;align-items:baseline;gap:10px}
-  .verdict.v0{background:#1c2029;color:var(--muted)}
-  .verdict.v1{background:rgba(79,140,255,.16);color:#a9c6ff}
-  .verdict.v2{background:rgba(63,182,139,.18);color:#7fe3bd}
-  .verdict .why{font-size:12.5px;font-weight:400;color:var(--muted)}
-  .jnote{font-size:11.5px;color:var(--muted);margin-top:8px;line-height:1.6}
-  .row.isold{box-shadow:inset 3px 0 0 #8fb5ff}
-  .row.istgt{box-shadow:inset 3px 0 0 #6fd9b1}
-  .tagmini{font-size:10.5px;font-weight:600;border-radius:4px;padding:0 5px;margin-left:6px;vertical-align:1px}
-  .tagmini.o{background:rgba(79,140,255,.2);color:#a9c6ff}
-  .tagmini.n{background:rgba(63,182,139,.22);color:#7fe3bd}
-  @media (max-width:640px){
-    .jform{grid-template-columns:1fr}
-    .juse{grid-column:1}
-    .jres{grid-template-columns:repeat(2,1fr)}
-    .row{grid-template-columns:54px 30px 1fr;gap:8px;padding:9px 10px}
-    .bars{grid-column:1 / 4;grid-row:2}
-    .m{grid-template-columns:30px 1fr 86px}
-    .setb{width:50px}
-    .basebox{margin-left:0;width:100%}
-  }
-
-  :root {
-    color-scheme: dark;
-    --header: #151820;
-    --control: #1d222d;
-    --hover: #1e2430;
-    --inset: #11151d;
-    --tag: #232a38;
-    --muted: #a0aabd;
-    --action: #346bcf;
-    --benchmark-wash: #f5b94214;
-    --benchmark-ink: #241800;
-    --judge-blue: #a9c6ff;
-    --judge-green: #7fe3bd;
-    --badge-blue: #9ebeff;
-    --badge-green: #8ce1c0;
-    --blue-wash: #4f8cff29;
-    --green-wash: #3fb68b2e;
-    --theme-speed: 260ms;
-  }
-  :root[data-theme="light"] {
-    color-scheme: light;
-    --bg: #f2f5fa;
-    --panel: #fff;
-    --header: #fff;
-    --control: #f2f5fa;
-    --line: #d8e0ec;
-    --text: #19263a;
-    --muted: #4f6077;
-    --accent: #245fb8;
-    --action: #245fb8;
-    --base: #885800;
-    --benchmark-wash: #fff5dc;
-    --benchmark-ink: #fff;
-    --hover: #f6f8fc;
-    --inset: #edf1f7;
-    --tag: #e6edf6;
-    --judge-blue: #204f9d;
-    --judge-green: #07563e;
-    --badge-blue: #204f9d;
-    --badge-green: #07563e;
-    --blue-wash: #e7effd;
-    --green-wash: #e0f3eb;
-    --g1: #59697e;
-    --g2: #148365;
-    --g3: #7753bd;
-    --g4: #306fd2;
-    --g5: #bd4266;
-    --g6: #a36b08;
-  }
-  .site-header {
-    position: sticky;
-    top: 0;
-    z-index: 5;
-    background: var(--header);
-    border-bottom: 1px solid var(--line);
-  }
-  .titlebar {
-    max-width: 980px;
-    min-height: 70px;
-    margin: 0 auto;
-    padding: 10px 16px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-  }
-  .titlebar h1 {
-    margin: 0;
-    color: var(--text);
-    font-size: clamp(17px, 3.2vw, 22px);
-    font-weight: 700;
-    letter-spacing: -.015em;
-    line-height: 1.25;
-  }
-  .titlebar h1 span { white-space: nowrap }
-  .title-actions { display: flex; flex: none; align-items: center; gap: 8px }
-  .titlebar .theme-switch, .titlebar .gh {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 7px;
-    min-height: 42px;
-    padding: 0 12px;
-    border: 1px solid var(--line);
-    border-radius: 8px;
-    background: var(--control);
-    color: var(--text);
-    font: inherit;
-    font-size: 13px;
-    font-weight: 600;
-    text-decoration: none;
-    cursor: pointer;
-  }
-  .titlebar .theme-switch:hover, .titlebar .gh:hover {
-    background: var(--hover);
-    border-color: var(--accent);
-  }
-  .titlebar :is(button, a):focus-visible { outline: 2px solid var(--accent); outline-offset: 3px }
-  .theme-icon { position: relative; display: inline-grid; place-items: center; width: 17px; height: 17px }
-  .theme-icon svg {
-    grid-area: 1 / 1;
-    width: 17px;
-    height: 17px;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1.7;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    transition: opacity 180ms ease, transform 220ms ease;
-  }
-  [data-theme="dark"] .theme-sun, [data-theme="light"] .theme-moon {
-    opacity: 0;
-    transform: rotate(-28deg) scale(.65);
-  }
-  .theme-label { display: grid }
-  .theme-label span { grid-area: 1 / 1 }
-  [data-theme="dark"] .light-label, [data-theme="light"] .dark-label { visibility: hidden }
-  .sub { line-height: 1.6 }
-  .tabs button.on, .pick { background: var(--action) }
-  .row:hover, .verdict.v0 { background: var(--hover) }
-  .row.isbase { background: var(--benchmark-wash) }
-  .row.isbase .setb { color: var(--benchmark-ink) }
-  .setb, .track, .loaderr code, .jcell { background: var(--inset) }
-  .jcell .tag { background: var(--tag) }
-  .tag.l1, .tagmini.o { background: var(--blue-wash); color: var(--badge-blue) }
-  .tag.l2, .tagmini.n { background: var(--green-wash); color: var(--badge-green) }
-  .verdict.v1 { background: var(--blue-wash); color: var(--judge-blue) }
-  .verdict.v2 { background: var(--green-wash); color: var(--judge-green) }
-  .row.isold { box-shadow: inset 3px 0 0 var(--badge-blue) }
-  .row.istgt { box-shadow: inset 3px 0 0 var(--badge-green) }
-  .juse input { accent-color: var(--accent) }
-
-  ::view-transition-old(root) { animation: theme-fade-out var(--theme-speed) ease both }
-  ::view-transition-new(root) { animation: theme-fade-in var(--theme-speed) ease both }
-  @keyframes theme-fade-out { to { opacity: 0 } }
-  @keyframes theme-fade-in { from { opacity: 0 } }
-
-  .theme-color-transition :is(body, header, h1, a, button, select, div, span, b, label, i, code) {
-    transition: background-color var(--theme-speed) ease, color var(--theme-speed) ease,
-                border-color var(--theme-speed) ease, box-shadow var(--theme-speed) ease,
-                width .35s ease;
-  }
-
-  @media (max-width: 560px) {
-    .titlebar { min-height: 64px }
-    .titlebar .theme-switch, .titlebar .gh { min-width: 44px; min-height: 44px; padding: 0 }
-    .theme-label, .repo-label { display: none }
-    .wrap { padding-top: 18px }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .theme-icon svg, .theme-color-transition * { transition: none }
-    ::view-transition-old(root), ::view-transition-new(root) { animation: none }
-  }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="数码天梯（SoC Ladder）：覆盖 Apple Silicon 笔记本芯片与手机芯片 DVFS 全频段能效的纯静态性能对比工具集。">
+  <title>数码天梯 · SoC Ladder</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f5f6f8;
+      --panel: #fff;
+      --ink: #13243d;
+      --muted: #526176;
+      --line: #dfe4eb;
+      --sub: #edf0f4;
+      --focus: #315b9c;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #10151d;
+        --panel: #18212e;
+        --ink: #edf2fa;
+        --muted: #a5b3c6;
+        --line: #344155;
+        --sub: #202b3a;
+        --focus: #a6c9ff;
+      }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); line-height: 1.65; }
+    a { color: inherit; }
+    a:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
+    .wrap { max-width: 1040px; margin: auto; padding: 0 28px; }
+    header { border-bottom: 1px solid var(--line); }
+    .top { min-height: 70px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 750; letter-spacing: -.025em; }
+    .brand svg { width: 25px; height: 25px; }
+    .repo { font-size: 13px; text-decoration: none; color: var(--muted); }
+    .repo:hover { text-decoration: underline; }
+    main { padding-top: clamp(48px, 8vw, 100px) !important; padding-bottom: 64px !important; }
+    .eyebrow { font-size: 11px; font-weight: 700; letter-spacing: .18em; color: var(--muted); text-transform: uppercase; margin: 0 0 12px; }
+    h1 { font-size: clamp(36px, 6vw, 64px); line-height: 1.12; letter-spacing: -.055em; margin: 0 0 16px; }
+    .intro { font-size: 16px; color: var(--muted); max-width: 660px; margin: 0; }
+    .section-head { display: flex; justify-content: space-between; align-items: baseline; margin: 52px 0 16px; gap: 12px; }
+    .section-head h2 { font-size: 16px; margin: 0; }
+    .count { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    .card { display: flex; flex-direction: column; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; text-decoration: none; transition: transform .18s, border-color .18s, box-shadow .18s; }
+    .card:hover { transform: translateY(-3px); border-color: var(--muted); box-shadow: 0 10px 28px #00000012; }
+    .art { height: 220px; display: grid; place-items: center; background-color: var(--sub); background-image: radial-gradient(var(--line) 1px, transparent 1px); background-size: 18px 18px; border-bottom: 1px solid var(--line); }
+    .art svg { width: 152px; height: 152px; color: var(--ink); }
+    .info { padding: 24px; display: flex; flex-direction: column; flex: 1; }
+    .num { font-size: 11px; letter-spacing: .12em; color: var(--muted); font-weight: 650; }
+    h3 { font-size: 23px; line-height: 1.25; letter-spacing: -.025em; margin: 8px 0; }
+    .desc { font-size: 14px; color: var(--muted); margin: 0 0 20px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: auto; }
+    .tags span { font-size: 11px; border: 1px solid var(--line); padding: 3px 8px; border-radius: 5px; color: var(--muted); }
+    .enter { display: flex; justify-content: space-between; align-items: center; margin-top: 20px; border-top: 1px solid var(--line); padding-top: 14px; font-size: 13px; font-weight: 700; }
+    footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; padding: 22px 0; }
+    @media (max-width: 650px) {
+      .wrap { padding-left: 18px; padding-right: 18px; }
+      .grid { grid-template-columns: 1fr; }
+      .art { height: 185px; }
+      .section-head { margin-top: 36px; }
+      .info { padding: 20px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .card { transition: none; }
+      .card:hover { transform: none; }
+    }
+  </style>
 </head>
 <body>
-<header class="site-header">
-  <div class="titlebar">
-    <h1><span>Apple M1 → M6</span> <span>笔记本芯片天梯</span></h1>
-    <div class="title-actions">
-      <button class="theme-switch" id="theme-switch" type="button" aria-label="深色模式" aria-pressed="true" title="切换到浅色模式">
-        <span class="theme-icon" aria-hidden="true">
-          <svg class="theme-moon" viewBox="0 0 24 24"><path d="M20.9 13.4A9 9 0 0 1 10.6 3.1 9 9 0 1 0 20.9 13.4Z"/></svg>
-          <svg class="theme-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19m0-14-1.4 1.4M6.4 17.6 5 19"/></svg>
-        </span>
-        <span class="theme-label" aria-hidden="true">
-          <span class="dark-label">深色</span><span class="light-label">浅色</span>
-        </span>
-      </button>
-    <a class="gh" href="https://github.com/muinocriz/apple-silicon-ladder" target="_blank" rel="noopener" title="在 GitHub 上查看项目" aria-label="在 GitHub 上查看项目">
-      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
-      <span class="repo-label">GitHub</span>
-    </a>
+  <header>
+    <div class="wrap top">
+      <div class="brand">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="4" y="4" width="16" height="16" rx="3"/>
+          <path d="M8 15h3M8 12h6M8 9h8"/>
+          <path d="M9 1v3M15 1v3M9 20v3M15 20v3M1 9h3M1 15h3M20 9h3M20 15h3"/>
+        </svg>
+        数码天梯 · SoC Ladder
+      </div>
+      <a class="repo" href="https://github.com/muinocriz/apple-silicon-ladder" target="_blank" rel="noopener">GitHub ↗</a>
     </div>
-  </div>
-</header>
-<main class="wrap">
-  <div class="sub">仅统计 MacBook Air / Pro 搭载的配置 · Geekbench 6（CPU 单核 / 多核，GPU 为 Metal）· 2026 年 10 月</div>
+  </header>
 
-  <div class="bar">
-    <div class="tabs" id="tabs">
-      <button data-k="sc" class="on">按单核排</button>
-      <button data-k="mc">按多核排</button>
-      <button data-k="gpu">按 GPU 排</button>
+  <main class="wrap">
+    <p class="eyebrow">Hardware Benchmarks / 硬件性能天梯</p>
+    <h1>数码天梯</h1>
+    <p class="intro">面向笔记本与移动终端的纯静态芯片性能天梯集合。数据与界面分离，支持自定义基准对齐、DVFS 能效区间建模与换机判定。</p>
+
+    <div class="section-head">
+      <h2>全部天梯</h2>
+      <span class="count">02 / LADDERS</span>
     </div>
-    <select id="gen">
-      <option value="all">全部世代</option>
-      <option value="1">M1</option><option value="2">M2</option><option value="3">M3</option>
-      <option value="4">M4</option><option value="5">M5</option><option value="6">M6</option>
-    </select>
-    <select id="tier">
-      <option value="all">全部档位</option>
-      <option value="base">基础款</option><option value="Pro">Pro</option><option value="Max">Max</option>
-    </select>
-    <div class="basebox">基准：<b id="baseName"></b> = 100<button id="reset">恢复 M1</button></div>
-  </div>
 
-  <details class="judge" id="judge" open>
-    <summary><span class="caret">▶</span>换机判定 <span class="sm">两档规则 · 只衡量性能</span></summary>
-    <div class="jbody">
-      <div class="jform">
-        <label>旧芯片（现在用的）<select id="jOld"></select></label>
-        <label>新芯片（准备买的）<select id="jNew"></select></label>
-        <div class="juse">
-          <span style="color:var(--muted);font-size:12px">主要用途：</span>
-          <label><input type="checkbox" id="jMulti">编译 / 视频导出 / 虚拟机（启用多核线）</label>
-          <label><input type="checkbox" id="jGpu">剪辑 / 3D / 游戏 / 本地 AI（启用 GPU 线）</label>
+    <div class="grid">
+      <a class="card" href="./apple-silicon/index.html">
+        <div class="art">
+          <svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="22" y="22" width="76" height="76" rx="14"/>
+            <path d="M38 12v10M54 12v10M70 12v10M82 12v10M38 98v10M54 98v10M70 98v10M82 98v10M12 38h10M12 54h10M12 70h10M12 82h10M98 38h10M98 54h10M98 70h10M98 82h10" stroke-width="2"/>
+            <path d="M38 78h16M38 66h28M38 54h38M38 42h44" stroke-width="3.6"/>
+            <line x1="60" y1="34" x2="60" y2="86" stroke-dasharray="3 4" stroke-width="1.8" opacity=".6"/>
+          </svg>
         </div>
-      </div>
-      <div class="jres" id="jRes"></div>
-      <div class="verdict" id="jVerdict"></div>
-      <div class="jnote">
-        S / M / G = 旧 ÷ 新（Geekbench 6 单核 / 多核 / Metal），单项最高按 100% 计。综合分 P = S<sup>0.40</sup> × M<sup>0.35</sup> × G<sup>0.25</sup>：P ≤ 60% 明显值得，P ≤ 45% 强烈推荐。
-        单项触发线（比例 ≤ 前一个数触发「明显值得」线，≤ 后一个数触发「强烈推荐」线）：单核 65% / 50%，始终生效；多核 55% / 40%、GPU 50% / 35%，勾选对应用途才生效。例如多核 M ≤ 55% 即新机多核 ≥ 约 1.8 倍，M ≤ 40% 即 ≥ 2.5 倍。先按 P 分区，单项触发更高一档时，最终结果最多提高一档。
-        「自动」= 同档位最新一代中的满血配置。本规则不考虑内存、电池、系统支持年限等因素。
-      </div>
-    </div>
-  </details>
-
-  <div class="legend" id="legend"></div>
-  <div class="list" id="list"></div>
-
-  <div class="notes">
-    <b>说明</b><br>
-    · 点击任意行最左侧的「设基准」，该芯片的单核、多核、GPU 都设为 100，其余芯片按比例换算；黄色竖线标出基准位置。<br>
-    · CPU 分数为笔记本机型平均分（EveryMac 汇总）；同一配置有多种机身时取相近值。<span class="est">≈</span> 表示样本少或为推算值，误差约 ±5%。<br>
-    · M6 MacBook Pro 11 月 6 日发货，暂以 M6 Mac mini 的 Geekbench 6 中位数代替。目前无 M6 Pro / Max；OLED 触屏 MacBook Pro 仍用 M5 Pro / Max。<br>
-    · 同代 Max 不同 GPU 档 CPU 核数相同，CPU 分数一致。Air 无风扇，Geekbench 短时测试与 Pro 接近，长时间满载会降频。<br>
-    · 不要与 Geekbench 7 分数混比（GB7 CPU 分数整体偏低）。
-  </div>
-</main>
-
-<script>
-// 数据来自同目录的 data.csv（列：chip,gen,tier,cpu_cores,gpu_cores,models,single,multi,metal,estimated）
-// estimated：s=单核估算 m=多核估算 g=GPU估算，可组合
-let D = [];
-
-const KEY = {sc:"sc", mc:"mc", gpu:"g"};
-const FLAG = {sc:"s", mc:"m", gpu:"g"};
-const GENC = ["","var(--g1)","var(--g2)","var(--g3)","var(--g4)","var(--g5)","var(--g6)"];
-const DEFAULT_BASE = "M1|8|7";
-
-let metric="sc", baseId=0, gen="all", tier="all";
-const keyOf = d => `${d.chip}|${d.cpu}|${d.gpu}`;
-const esc = s => String(s).replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-
-function parseCSV(text){
-  const rows=[]; let row=[], f="", q=false;
-  text=text.replace(/^﻿/,"");
-  for(let i=0;i<text.length;i++){
-    const c=text[i];
-    if(q){
-      if(c==='"'){ if(text[i+1]==='"'){f+='"';i++;} else q=false; }
-      else f+=c;
-    }else if(c==='"') q=true;
-    else if(c===','){ row.push(f); f=""; }
-    else if(c==='\n'||c==='\r'){
-      if(c==='\r'&&text[i+1]==='\n') i++;
-      row.push(f); f=""; if(row.some(x=>x.trim()!=="")) rows.push(row); row=[];
-    }else f+=c;
-  }
-  row.push(f); if(row.some(x=>x.trim()!=="")) rows.push(row);
-  return rows;
-}
-
-function loadData(text){
-  const [h,...body]=parseCSV(text);
-  const ix=Object.fromEntries(h.map((n,i)=>[n.trim(),i]));
-  const need=["chip","gen","tier","cpu_cores","gpu_cores","models","single","multi","metal","estimated"];
-  const miss=need.filter(n=>!(n in ix));
-  if(miss.length) throw new Error("data.csv 缺少列："+miss.join(", "));
-  D = body.map((r,i)=>({id:i, chip:r[ix.chip].trim(), gen:+r[ix.gen], tier:r[ix.tier].trim(),
-    cpu:+r[ix.cpu_cores], gpu:+r[ix.gpu_cores], dev:r[ix.models].trim(),
-    sc:+r[ix.single], mc:+r[ix.multi], g:+r[ix.metal], flags:(r[ix.estimated]||"").trim()}));
-  if(!D.length) throw new Error("data.csv 没有数据行");
-  let saved=null; try{ saved=localStorage.getItem("mladder-base-key"); }catch(e){}
-  const pick = D.find(d=>keyOf(d)===saved) || D.find(d=>keyOf(d)===DEFAULT_BASE) || D[0];
-  baseId = pick.id;
-}
-
-function saveBase(){ try{ localStorage.setItem("mladder-base-key", keyOf(D[baseId])); }catch(e){} }
-
-function showLoadError(msg){
-  document.getElementById("list").innerHTML = `<div class="loaderr">
-    <div>无法读取 <b>data.csv</b>：${esc(msg)}</div>
-    <div class="hint">直接双击打开本地 HTML 时，浏览器会阻止读取同目录文件。可以用 GitHub Pages 或本地服务器（如 <code>python3 -m http.server</code>）打开，或者手动选择 data.csv：</div>
-    <label class="pick">选择 data.csv<input type="file" accept=".csv,text/csv" id="csvfile" hidden></label>
-  </div>`;
-  document.getElementById("csvfile").onchange = async e=>{
-    const f=e.target.files[0]; if(!f) return;
-    try{ loadData(await f.text()); setupJudge(); render(); }catch(err){ showLoadError(err.message); }
-  };
-}
-
-
-document.getElementById("legend").innerHTML =
-  [1,2,3,4,5,6].map(g=>`<span><i style="background:${GENC[g]}"></i>M${g}</span>`).join("");
-
-
-// ===== 换机判定（两档规则）=====
-const J = {old:null, tgt:"auto", multi:false, gpu:false};
-try{ Object.assign(J, JSON.parse(localStorage.getItem("mladder-judge")||"{}")); }catch(e){}
-const saveJ = ()=>{ try{ localStorage.setItem("mladder-judge", JSON.stringify(J)); }catch(e){} };
-const label = d => `${d.chip} ${d.cpu}C/${d.gpu}G · ${d.dev}`;
-const TIERN = {base:"基础款", Pro:"Pro", Max:"Max"};
-
-function autoTarget(old){
-  const same = D.filter(d=>d.tier===old.tier);
-  const g = Math.max(...same.map(d=>d.gen));
-  return same.filter(d=>d.gen===g).sort((a,b)=>b.gpu-a.gpu || b.cpu-a.cpu || b.g-a.g)[0];
-}
-function lvl(x, l1, l2){ return x<=l2 ? 2 : x<=l1 ? 1 : 0; }
-const pct = x => (x*100).toFixed(1)+"%";
-const VNAME = ["暂不需要因性能换机","明显值得","强烈推荐"];
-
-function setupJudge(){
-  const opts = [...D].sort((a,b)=>a.gen-b.gen || ({base:0,Pro:1,Max:2}[a.tier]-{base:0,Pro:1,Max:2}[b.tier]) || a.cpu-b.cpu || a.gpu-b.gpu)
-    .map(d=>`<option value="${esc(keyOf(d))}">${esc(label(d))}</option>`).join("");
-  const jOld=document.getElementById("jOld"), jNew=document.getElementById("jNew");
-  jOld.innerHTML = opts;
-  jNew.innerHTML = `<option value="auto">自动：同档位最新</option>` + opts;
-  if(!D.find(d=>keyOf(d)===J.old)) J.old = DEFAULT_BASE;
-  if(J.tgt!=="auto" && !D.find(d=>keyOf(d)===J.tgt)) J.tgt="auto";
-  jOld.value=J.old; jNew.value=J.tgt;
-  document.getElementById("jMulti").checked=!!J.multi;
-  document.getElementById("jGpu").checked=!!J.gpu;
-  jOld.onchange=e=>{J.old=e.target.value; saveJ(); judge(); render();};
-  jNew.onchange=e=>{J.tgt=e.target.value; saveJ(); judge(); render();};
-  document.getElementById("jMulti").onchange=e=>{J.multi=e.target.checked; saveJ(); judge();};
-  document.getElementById("jGpu").onchange=e=>{J.gpu=e.target.checked; saveJ(); judge();};
-  judge();
-}
-
-function judgePair(){
-  const old = D.find(d=>keyOf(d)===J.old) || D[0];
-  const tgt = J.tgt==="auto" ? autoTarget(old) : (D.find(d=>keyOf(d)===J.tgt) || autoTarget(old));
-  return {old,tgt};
-}
-
-function judge(){
-  const {old,tgt} = judgePair();
-  const S=Math.min(1,old.sc/tgt.sc), M=Math.min(1,old.mc/tgt.mc), G=Math.min(1,old.g/tgt.g);
-  const P=Math.pow(S,.40)*Math.pow(M,.35)*Math.pow(G,.25);
-  const zP = lvl(P,.60,.45);
-  const items = [
-    {n:"单核", r:S, l:lvl(S,.65,.50), on:true,  lines:"65 / 50"},
-    {n:"多核", r:M, l:lvl(M,.55,.40), on:J.multi, lines:"55 / 40"},
-    {n:"GPU",  r:G, l:lvl(G,.50,.35), on:J.gpu,   lines:"50 / 35"},
-  ];
-  const itemMax = Math.max(0,...items.filter(i=>i.on).map(i=>i.l));
-  const final = Math.max(zP, Math.min(zP+1, itemMax));
-
-  const tag = (l,on)=> !on ? `<span class="tag off">未启用</span>` : `<span class="tag ${l?"l"+l:""}">${l===2?"强烈推荐线":l===1?"明显值得线":"未触发"}</span>`;
-  document.getElementById("jRes").innerHTML =
-    items.map(i=>`<div class="jcell"><div class="t">${i.n} 比例 ${i.n==="GPU"?"G":i.n==="单核"?"S":"M"}</div>
-      <div class="v">${pct(i.r)}</div><div class="x">新机 ${(1/i.r).toFixed(2)}×</div>${tag(i.l,i.on)}</div>`).join("")
-    + `<div class="jcell"><div class="t">综合分 P</div><div class="v">${pct(P)}</div>
-       <div class="x">新机 ${(1/P).toFixed(2)}×</div><span class="tag ${zP?"l"+zP:""}">${zP===2?"强烈推荐区":zP===1?"明显值得区":"未入区"}</span></div>`;
-
-  let why;
-  if(keyOf(old)===keyOf(tgt)) why="新旧是同一配置";
-  else if(final===zP && zP>0) why=`由综合分决定（P = ${pct(P)}）`;
-  else if(final>zP){
-    const hit=items.filter(i=>i.on && i.l>=final).map(i=>`${i.n} ${pct(i.r)}`).join("、");
-    why=`综合分${zP?"在明显值得区":"未入区"}，单项触发提一档：${hit}`;
-  } else why=`综合分 ${pct(P)} 未入区，已启用的单项也未触发`;
-  document.getElementById("jVerdict").className="verdict v"+final;
-  document.getElementById("jVerdict").innerHTML =
-    `<span>${esc(old.chip)} ${old.cpu}C/${old.gpu}G → ${esc(tgt.chip)} ${tgt.cpu}C/${tgt.gpu}G${J.tgt==="auto"?"（自动："+TIERN[old.tier]+"最新）":""}：${VNAME[final]}</span><span class="why">${why}</span>`;
-}
-
-function render(){
-  const k = KEY[metric], base = D[baseId];
-  document.getElementById("baseName").textContent = `${base.chip} ${base.cpu}核CPU / ${base.gpu}核GPU`;
-  const rows = D.filter(d=>(gen==="all"||d.gen==+gen)&&(tier==="all"||d.tier===tier))
-                .sort((a,b)=>b[k]-a[k] || b.gen-a.gen);
-  const MAX = {}; for(const m of ["sc","mc","gpu"]) MAX[m]=Math.max(...D.map(d=>d[KEY[m]]));
-  const LB = {sc:"单核", mc:"多核", gpu:"GPU"};
-  let rank=0, prev=null;
-  document.getElementById("list").innerHTML = rows.map((d,i)=>{
-    if(d[k]!==prev){ rank=i+1; prev=d[k]; }
-    const isB = d.id===baseId;
-    const jp = judgePair(), isO = keyOf(d)===keyOf(jp.old), isN = keyOf(d)===keyOf(jp.tgt);
-    const bars = ["sc","mc","gpu"].map(m=>{
-      const kk=KEY[m], est=d.flags.includes(FLAG[m]);
-      return `<div class="m${m===metric?" on":""}">
-        <span class="lb">${LB[m]}</span>
-        <div class="track">
-          <div class="fill" style="width:${(d[kk]/MAX[m]*100).toFixed(2)}%;background:${GENC[d.gen]}"></div>
-          <div class="baseline" style="left:calc(${(base[kk]/MAX[m]*100).toFixed(2)}% - 1px)"></div>
+        <div class="info">
+          <span class="num">01 / APPLE SILICON</span>
+          <h3>Apple M1 → M6 笔记本芯片天梯</h3>
+          <p class="desc">收录 MacBook Air / Pro 共 32 档 M 系列芯片配置，支持单核、多核、Metal GPU 同屏对比、任意芯片设基准与两档换机判定。</p>
+          <div class="tags">
+            <span>Geekbench 6</span>
+            <span>任意基准对齐</span>
+            <span>换机判定</span>
+            <span>独立 CSV 数据</span>
+          </div>
+          <div class="enter">进入天梯 <span aria-hidden="true">→</span></div>
         </div>
-        <span class="num">${est?'<span class="est" style="margin:0">≈</span>':""}<b>${(d[kk]/base[kk]*100).toFixed(0)}</b><span>${d[kk].toLocaleString("en-US")}</span></span>
-      </div>`;
-    }).join("");
-    return `<div class="row${isB?" isbase":isO?" isold":isN?" istgt":""}">
-      <button class="setb" data-id="${d.id}">${isB?"基准":"设基准"}</button>
-      <div class="rank${rank<=3?" top":""}">${rank}</div>
-      <div class="name">
-        <span class="chip">${esc(d.chip)}<small>${d.cpu}C / ${d.gpu}G</small>${isO?'<span class="tagmini o">旧</span>':""}${isN?'<span class="tagmini n">新</span>':""}</span>
-        <span class="dev">${esc(d.dev)}</span>
-      </div>
-      <div class="bars">${bars}</div>
-    </div>`;
-  }).join("") || `<div class="row" style="grid-template-columns:1fr;color:var(--muted)">没有符合条件的芯片</div>`;
-}
+      </a>
 
-document.getElementById("tabs").addEventListener("click",e=>{
-  const b=e.target.closest("button"); if(!b) return;
-  metric=b.dataset.k;
-  document.querySelectorAll("#tabs button").forEach(x=>x.classList.toggle("on",x===b));
-  if(D.length) render();
-});
-document.getElementById("list").addEventListener("click",e=>{
-  const b=e.target.closest(".setb"); if(!b) return;
-  baseId=+b.dataset.id; saveBase(); render();
-});
-document.getElementById("reset").onclick=()=>{
-  if(!D.length) return;
-  baseId=(D.find(d=>keyOf(d)===DEFAULT_BASE)||D[0]).id; saveBase(); render();
-};
-document.getElementById("gen").onchange=e=>{gen=e.target.value; if(D.length) render();};
-document.getElementById("tier").onchange=e=>{tier=e.target.value; if(D.length) render();};
+      <a class="card" href="./mobile-soc/index.html">
+        <div class="art">
+          <svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 96H102M20 96V20" stroke-width="2.2"/>
+            <line x1="44" y1="24" x2="44" y2="96" stroke-dasharray="3 4" stroke-width="1.5" opacity=".45"/>
+            <line x1="74" y1="24" x2="74" y2="96" stroke-dasharray="3 4" stroke-width="1.5" opacity=".45"/>
+            <path d="M24 88 C 34 62, 50 42, 74 34 C 86 30, 94 29, 100 28" stroke-width="3.2"/>
+            <path d="M24 91 C 38 74, 56 58, 86 50" stroke-width="1.8" stroke-dasharray="4 4" opacity=".6"/>
+            <circle cx="44" cy="54" r="4.5" fill="var(--sub)"/>
+            <circle cx="74" cy="34" r="4.5" fill="var(--sub)"/>
+          </svg>
+        </div>
+        <div class="info">
+          <span class="num">02 / MOBILE SOC DVFS</span>
+          <h3>手机芯片 DVFS 全频段综合天梯</h3>
+          <p class="desc">基于主板功耗–性能包络曲线，按低频能效、中频甜点、高频冲刺三工作区与手机热上限综合评分，含近两年海外实验室实测补齐溯源。</p>
+          <div class="tags">
+            <span>SPEC 2026 / GB / 3DMark</span>
+            <span>DVFS 三频段积分</span>
+            <span>海外权威溯源</span>
+            <span>按芯片拆分 JSON</span>
+          </div>
+          <div class="enter">进入天梯 <span aria-hidden="true">→</span></div>
+        </div>
+      </a>
+    </div>
+  </main>
 
-fetch("data.csv",{cache:"no-cache"})
-  .then(r=>{ if(!r.ok) throw new Error("HTTP "+r.status); return r.text(); })
-  .then(t=>{ loadData(t); setupJudge(); render(); })
-  .catch(err=>showLoadError(err.message));
-</script>
-
-<script>
-(() => {
-  const root = document.documentElement;
-  const button = document.getElementById("theme-switch");
-  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
-  let activeTransition;
-  let fallbackTimer;
-
-  function updateTheme(theme) {
-    const isDark = theme === "dark";
-    root.dataset.theme = theme;
-    button.setAttribute("aria-pressed", String(isDark));
-    button.title = isDark ? "切换到浅色模式" : "切换到深色模式";
-  }
-
-  updateTheme(root.dataset.theme);
-  button.addEventListener("click", () => {
-    if (activeTransition) return;
-    const next = root.dataset.theme === "dark" ? "light" : "dark";
-    try { localStorage.setItem("apple-silicon-ladder-theme", next); } catch {}
-
-    if (reducedMotion.matches) {
-      updateTheme(next);
-      return;
-    }
-    if (document.startViewTransition) {
-      activeTransition = document.startViewTransition(() => updateTheme(next));
-      const clearTransition = () => { activeTransition = null; };
-      activeTransition.finished.then(clearTransition, clearTransition);
-      return;
-    }
-
-    root.classList.add("theme-color-transition");
-    updateTheme(next);
-    clearTimeout(fallbackTimer);
-    fallbackTimer = setTimeout(() => root.classList.remove("theme-color-transition"), 300);
-  });
-})();
-</script>
+  <footer>
+    <div class="wrap">数码天梯 · SoC Ladder · 纯静态 · 零前端构建依赖 · 数据与界面分离</div>
+  </footer>
 </body>
 </html>

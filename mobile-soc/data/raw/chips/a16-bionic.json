@@ -1,0 +1,85 @@
+{
+  "slug": "a16-bionic",
+  "name": "A16 Bionic",
+  "name_en": "A16 Bionic",
+  "group": "苹果",
+  "color": "",
+  "curves": [
+    {
+      "id": 15656,
+      "test": "GB6",
+      "meta": {
+        "suite": "GB6"
+      },
+      "points": [
+        [2.300009316437734, 3801.9999904675624],
+        [8.500022479785404, 7368.000016825152]
+      ]
+    },
+    {
+      "id": 15690,
+      "test": "GB7",
+      "meta": {
+        "suite": "GB7"
+      },
+      "points": [
+        [2.47995882169161, 3764.999999477989],
+        [8.389999693963444, 6929.999971933664]
+      ]
+    },
+    {
+      "id": 16218,
+      "test": "INT",
+      "meta": {
+        "suite": "INT",
+        "coreGroup": "super",
+        "coreVariant": "p",
+        "coreName": "Everest"
+      },
+      "points": [
+        [1.2499983383945432, 2.549993609958754],
+        [4.369984183663949, 5.5500179636334455]
+      ]
+    },
+    {
+      "id": 16219,
+      "test": "FP",
+      "meta": {
+        "suite": "FP",
+        "coreGroup": "super",
+        "coreVariant": "p",
+        "coreName": "Everest"
+      },
+      "points": [
+        [1.640002896162234, 3.5300141083491177],
+        [5.28002849230732, 7.309990279379759]
+      ]
+    },
+    {
+      "id": 16220,
+      "test": "INT",
+      "meta": {
+        "suite": "INT",
+        "coreGroup": "medium",
+        "coreVariant": "e",
+        "coreName": "Sawtooth"
+      },
+      "points": [
+        [0.6300119089978138, 1.7899944671749026]
+      ]
+    },
+    {
+      "id": 16221,
+      "test": "FP",
+      "meta": {
+        "suite": "FP",
+        "coreGroup": "medium",
+        "coreVariant": "e",
+        "coreName": "Sawtooth"
+      },
+      "points": [
+        [0.7700001526671512, 2.180033137876979]
+      ]
+    }
+  ]
+}

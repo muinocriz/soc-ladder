@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>归零 · 手机芯片 DVFS 全频段综合性能指数</title>
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <header>
+    <div class="flex">
+      <a href="../index.html" style="text-decoration:none;font-size:13px;color:#9aa7b8;border:1px solid #2e3742;padding:4px 9px;border-radius:7px">← 数码天梯</a>
+      <b>归零 / RETURN0</b>
+    </div>
+    <small>SOC DVFS INDEX　·　2026.12.21</small>
+    <button id="update">检查更新</button>
+  </header>
+
+  <h1>手机芯片全频段综合性能指数</h1>
+  <p class="muted">
+    极客湾 DVFS 能效曲线 + 海外权威实验室（Notebookcheck / UL 3DMark / Geekbench）缺失项溯源补齐 ·
+    <span id="counts">正在加载数据…</span> · 骁龙 8 Gen2 = 100
+  </p>
+
+  <section>
+    <div class="srcbar">
+      <div>
+        <b style="color:#d2b4ff">近两年芯片缺失项补齐</b>　
+        <span class="muted">基于 Notebookcheck 欧洲实验室零售机数据库（2026.12）同基准同架构标定，原始 JSON 不掺杂，原 18 颗芯片分数零变动</span>
+      </div>
+      <div class="seg" id="srcmode"></div>
+    </div>
+
+    <div class="ctl">
+      <div>
+        <small>① 负载维度比重（单核响应 / 多核吞吐 / GPU 图形）</small>
+        <div class="seg" id="presets"></div>
+        <div id="sliders" style="margin-top:10px"></div>
+        <div class="meter" id="meter"></div>
+      </div>
+      <div>
+        <small>② 频率–功率工作区与机身散热形态（低频低压 / 中频甜点 / 高频冲刺）</small>
+        <div class="seg" id="thermals"></div>
+        <table id="mix" style="margin-top:8px"></table>
+      </div>
+    </div>
+
+    <div id="formula"></div>
+
+    <details>
+      <summary>高级设置：自定义三频段权重、脉冲热上限、木桶短板惩罚与测试源</summary>
+      <div class="adv">
+        <label>低频·低压能效权重 (%)<input type="number" id="pi0" min="0" max="100" step="5"></label>
+        <label>中频·主力甜点权重 (%)<input type="number" id="pi1" min="0" max="100" step="5"></label>
+        <label>高频·冲刺爆发权重 (%)<input type="number" id="pi2" min="0" max="100" step="5"></label>
+        <label>单核脉冲热上限
+          <select id="cap0">
+            <option value="4.5">4.5 W（轻薄机）</option>
+            <option value="6" selected>6.0 W（直板机脉冲·默认）</option>
+            <option value="8.5">8.5 W（电竞/平板）</option>
+            <option value="99">∞ 无上限（含灰烬频点）</option>
+          </select>
+        </label>
+        <label>多核脉冲热上限
+          <select id="cap1">
+            <option value="9">9.0 W（轻薄机）</option>
+            <option value="12" selected>12.0 W（直板机脉冲·默认）</option>
+            <option value="16">16.0 W（电竞/平板）</option>
+            <option value="99">∞ 无上限（含灰烬频点）</option>
+          </select>
+        </label>
+        <label>GPU 脉冲热上限
+          <select id="cap2">
+            <option value="7">7.0 W（轻薄机）</option>
+            <option value="9.5" selected>9.5 W（直板机脉冲·默认）</option>
+            <option value="12.5">12.5 W（散热背夹/平板）</option>
+            <option value="99">∞ 无上限（含灰烬频点）</option>
+          </select>
+        </label>
+        <label>三维合成方式
+          <select id="agg">
+            <option value="0" selected>几何平均 (p=0 · 基准无关·推荐)</option>
+            <option value="-1">调和平均 (p=−1 · 严惩偏科短板)</option>
+            <option value="1">算术平均 (p=1 · 允许长板抵消)</option>
+          </select>
+        </label>
+        <label>单核测试来源
+          <select id="spec">
+            <option value="INT,FP">SPEC INT + FP 等权</option>
+            <option value="INT">仅 SPEC INT</option>
+            <option value="FP">仅 SPEC FP</option>
+          </select>
+        </label>
+        <label>多核测试来源
+          <select id="gb">
+            <option value="GB6,GB7">GB6 + GB7 几何合并</option>
+            <option value="GB6">仅 Geekbench 6</option>
+            <option value="GB7">仅 Geekbench 7</option>
+          </select>
+        </label>
+      </div>
+    </details>
+  </section>
+
+  <section>
+    <div class="vtabs" id="vtabs"></div>
+    <p class="muted" id="vdesc"></p>
+    <div id="plot"></div>
+  </section>
+
+  <div class="flex" style="margin:15px 0">
+    <input type="search" id="query" placeholder="搜索芯片，如 Exynos 2600 / 8 Gen5 / 8s Gen4 / A19 / Tensor G5" style="flex:1 1 220px">
+    <select id="brand"><option value="">全部厂商</option></select>
+    <button id="save">导出排名 CSV</button>
+    <button id="raw">原始曲线 JSON</button>
+  </div>
+
+  <div id="summary" class="muted" style="margin-bottom:8px"></div>
+  <div class="row head">
+    <span>#</span>
+    <span>芯片 · 点按拆解 DVFS 三频段、曲线与数据溯源</span>
+    <span>综合指数 ↓</span>
+    <span>单核 <small style="display:inline">(低/中/高)</small></span>
+    <span>多核 <small style="display:inline">(低/中/高)</small></span>
+    <span>GPU <small style="display:inline">(低/中/高)</small></span>
+  </div>
+  <main id="list"><p class="muted">正在加载芯片 DVFS 曲线数据…</p></main>
+
+  <section class="method">
+    <h2>算法与第三方数据补齐说明</h2>
+    <p>
+      芯片测试数据是<b>主板功耗 <i>P</i>（瓦）— 性能分数 <i>S</i></b> 曲线。对于同一微架构核心，<i>S</i> ≈ IPC × <i>f</i>（工作频率），
+      而 CMOS 动态与漏电功耗满足 <i>P</i>(<i>f</i>) = <i>P</i><sub>static</sub> + <i>C</i><sub>eff</sub> <i>V</i>(<i>f</i>)<sup>2</sup> <i>f</i> + <i>P</i><sub>leak</sub>(<i>V</i>, <i>T</i>)。
+      随着频率从低到高，电压与功耗呈三阶段非线性跳变：
+    </p>
+    <div class="grid3">
+      <div>
+        <b style="color:#69ebc6">① 低功率 · 近阈值低频区（<i>V</i> ≈ <i>V</i><sub>min</sub>）</b>
+        电压接近底线，频率每提升 1%，功耗仅增加 0.6%–1.4%。主要由<b>小核/中核低频簇</b>（如 <code>C1-Pro</code>、<code>C2-Pro</code>、苹果 E 核）接管，决定日常滑动、IM 聊天与后台续航基本盘。
+      </div>
+      <div>
+        <b style="color:#81aaff">② 中功率 · 机身持续甜点区（<i>P</i> ∝ <i>f</i><sup>2~2.6</sup>）</b>
+        随频率爬升同步加压，是<b>高频中核与大核/超大核中频接力切换</b>的主战场，也是直板手机被动散热（整机 4–6 W）能长期稳帧不降频的真实能力区间。
+      </div>
+      <div>
+        <b style="color:#f7be71">③ 高功率 · 冲刺与电压墙灰烬区（<i>P</i> ∝ <i>f</i><sup>6~13</sup>）</b>
+        逼近最高频 <i>f</i><sub>max</sub> 时撞上电压墙，实测末端边际代价 <i>κ</i> = d ln <i>P</i> / d ln <i>S</i> 高达 <b>6～13 倍</b>（每挤出 1% 频率多烧 6%–13% 功耗）。本算法默认在手机脉冲热上限（<code>6 / 12 / 9.5 W</code>）截断，滤除实验室灰烬刷分。
+      </div>
+    </div>
+
+    <h3>海外权威第三方数据如何科学对齐？</h3>
+    <ul>
+      <li><b>为什么缺 SPEC CPU 2026？</b> SPEC CPU 2026 于 2026 年 5 月发布，需源码交叉编译、底层终端环境与假电池功率仪扫频，目前全球仅极客湾（<code>socpk.com</code>）公布了 20 颗芯片的实测曲线；海外专业评测机构（<b>Notebookcheck</b>、<b>GSMArena</b>、<b>Primate Labs Geekbench</b>、<b>UL 3DMark</b>）统一采用零售机 <code>Geekbench 6.7 / 7.0</code>（单核与多核）及 <code>3DMark Steel Nomad Light</code>。</li>
+      <li><b>同实验室同架构双锚点标定</b>：回测本库既有 18 颗全数据芯片在 Notebookcheck 的 Geekbench 6.7/7.0 单核比值与极客湾 SPEC26 单核比值，跨芯片相对误差大多在 <b>±1%～3%</b> 以内；在 3DMark Steel Nomad Light 上更是接近 1:1（如骁龙 8 Gen2 为 1098 vs 1107.5，骁龙 8 Gen5 为 2088 vs 2078.9）。因此，对近两年 12 颗缺项芯片（几乎全为本库已有全数据芯片的<b>同代同架构衍生版</b>，如 <code>A19/A19 Pro</code>、<code>A18/A18 Pro</code>、<code>8 Gen5/8 Elite Gen5</code>、<code>天玑 9400/9400+</code>、<code>Exynos 2600/Lumex C1</code>、<code>8s Gen4/8 Gen3</code>），采用 Notebookcheck 多机实测中位数与同架构母本 VF 曲线联合标定。</li>
+      <li><b>严格隔离与一键可逆</b>：第三方标定数据独立存放于 <code>data/supplement/</code> 与 <code>data/bundle/supplement.json</code> 并打上紫色 <span class="tag t-supp">第三方补齐</span> 标签，不混入原始 <code>data/raw/</code> 实测数据与 JSON 导出；且全量程锚点与基准（骁龙 8 Gen2）均只使用原始实测曲线，开启或关闭第三方补齐<b>不会改变原有 18 颗完整芯片的哪怕 0.01 分</b>。</li>
+    </ul>
+  </section>
+
+  <footer>
+    数据来源　
+    <a href="https://socpk.com/chart/mobile-soc-spec26" target="_blank" rel="noopener">极客湾 SPEC CPU 2026</a>　
+    <a href="https://socpk.com/chart/mobile-soc-efficiency-gb7" target="_blank" rel="noopener">极客湾 Geekbench</a>　
+    <a href="https://socpk.com/chart/mobile-soc-efficiency-snl" target="_blank" rel="noopener">极客湾 3DMark SNL</a>　
+    <a href="https://www.notebookcheck.net/Mobile-Processors-Benchmark-List.2436.0.html" target="_blank" rel="noopener">Notebookcheck Mobile SoC Database</a>　
+    <a href="https://browser.geekbench.com/android-benchmarks" target="_blank" rel="noopener">Geekbench Browser</a>
+    <p>导出的“原始曲线 JSON”仅包含极客湾官网原始坐标；第三方补齐数据均在界面及 CSV 中单独标注来源实验室与标定依据。</p>
+  </footer>
+
+  <dialog id="pop">
+    <button class="close" onclick="this.parentNode.close()">关闭</button>
+    <article id="detail"></article>
+  </dialog>
+
+  <dialog id="syncbox">
+    <button class="close" onclick="document.getElementById('syncbox').close()">关闭</button>
+    <h3>检查更新</h3>
+    <p id="statusline"></p>
+    <div id="changes" style="white-space:pre-wrap;max-height:50vh;overflow:auto"></div>
+    <button id="apply" hidden>备份并应用</button>
+  </dialog>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
