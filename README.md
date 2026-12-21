@@ -4,9 +4,9 @@
 
 | 天梯工具 | 本地入口 | 在线入口（GitHub Pages） | 数据格式 |
 | --- | --- | --- | --- |
-| 导航首页 | [`index.html`](index.html) | [数码天梯首页](https://muinocriz.github.io/apple-silicon-ladder/) | — |
-| 01 · Apple Silicon 笔记本芯片天梯 | [`apple-silicon/index.html`](apple-silicon/index.html) | [Apple M1 → M6 天梯](https://muinocriz.github.io/apple-silicon-ladder/apple-silicon/) | `apple-silicon/data.csv` |
-| 02 · 手机芯片 DVFS 全频段综合天梯 | [`mobile-soc/index.html`](mobile-soc/index.html) | [手机芯片 DVFS 天梯](https://muinocriz.github.io/apple-silicon-ladder/mobile-soc/) | `mobile-soc/data/`（双层 JSON） |
+| 导航首页 | [`index.html`](index.html) | [数码天梯首页](https://muinocriz.github.io/soc-ladder/) | — |
+| 01 · Apple Silicon 笔记本芯片天梯 | [`apple-silicon/index.html`](apple-silicon/index.html) | [Apple M1 → M6 天梯](https://muinocriz.github.io/soc-ladder/apple-silicon/) | `apple-silicon/data.csv` |
+| 02 · 手机芯片 DVFS 全频段综合天梯 | [`mobile-soc/index.html`](mobile-soc/index.html) | [手机芯片 DVFS 天梯](https://muinocriz.github.io/soc-ladder/mobile-soc/) | `mobile-soc/data/`（双层 JSON） |
 
 > 注：所有页面与静态资源均采用 `./` 相对路径；仓库后续改名为 `soc-ladder` 时，无须修改任何代码路径，GitHub Pages 即可无缝切换至 `https://muinocriz.github.io/soc-ladder/`。
 
@@ -115,8 +115,9 @@ python3 -m http.server 8080
 
 ## 数据来源与特别鸣谢
 
-- **Apple Silicon 天梯**：特别感谢 [@zhoulin12138](https://github.com/zhoulin12138) 为本项目提供的思路、辅导与支持；数据参考 EveryMac、Notebookcheck、MacRumors、gpu-monkey。
+- **Apple Silicon 天梯**：数据参考 EveryMac、Notebookcheck、MacRumors、gpu-monkey。
 - **手机芯片 DVFS 天梯**：原始实测曲线来自 [极客湾 Geekerwan (`socpk.com`)](https://socpk.com/)；近两年缺失项实测溯源来自 [Notebookcheck Mobile SoC Database](https://www.notebookcheck.net/Mobile-Processors-Benchmark-List.2436.0.html)、[UL 3DMark](https://www.3dmark.com/) 与 [Primate Labs Geekbench Browser](https://browser.geekbench.com/)。
+- 特别感谢 [@zhoulin12138](https://github.com/zhoulin12138) 为本项目提供的思路、辅导与支持。
 
 ## License
 
