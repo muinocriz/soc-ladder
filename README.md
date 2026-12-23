@@ -1,6 +1,6 @@
 # 数码天梯 · SoC Ladder
 
-> 原 `apple-silicon-ladder` 升级为 **数码天梯（计划更名为 `soc-ladder`）**：收录多个独立的纯静态硬件性能天梯工具，统一从导航首页进入，数据与界面完全分离。
+> **数码天梯（SoC Ladder）** 提供 Apple Silicon 笔记本芯片和手机 SoC 的性能对比、能效分析与历史跑分查询。
 
 | 天梯工具 | 本地入口 | 在线入口（GitHub Pages） | 数据格式 |
 | --- | --- | --- | --- |
@@ -8,7 +8,7 @@
 | 01 · Apple Silicon 笔记本芯片天梯 | [`apple-silicon/index.html`](apple-silicon/index.html) | [Apple M1 → M6 天梯](https://muinocriz.github.io/soc-ladder/apple-silicon/) | `apple-silicon/data.csv` |
 | 02 · 手机芯片 DVFS 全频段综合天梯 | [`mobile-soc/index.html`](mobile-soc/index.html) | [手机芯片 DVFS 天梯](https://muinocriz.github.io/soc-ladder/mobile-soc/) | `mobile-soc/data/`（双层 JSON） |
 
-> 注：所有页面与静态资源均采用 `./` 相对路径；仓库后续改名为 `soc-ladder` 时，无须修改任何代码路径，GitHub Pages 即可无缝切换至 `https://muinocriz.github.io/soc-ladder/`。
+> GitHub Pages 从 `main` 分支根目录发布。站内链接和静态资源使用相对路径，支持在 `/soc-ladder/` 下访问。
 
 ### 扩展新天梯约定
 
@@ -105,8 +105,8 @@ python3 scripts/validate.py
 无需安装 Node 依赖或前端打包工具：
 
 ```bash
-git clone https://github.com/muinocriz/apple-silicon-ladder.git
-cd apple-silicon-ladder
+git clone https://github.com/muinocriz/soc-ladder.git
+cd soc-ladder
 python3 -m http.server 8080
 # 浏览器打开 http://localhost:8080
 ```

@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Guidelines for AI coding agents working on **数码天梯 / SoC Ladder** (`apple-silicon-ladder`, planned rename to `soc-ladder`).
+Guidelines for AI coding agents working on **数码天梯 / SoC Ladder** (`muinocriz/soc-ladder`).
 
 ## 1. Repository Architecture
 
@@ -37,11 +37,11 @@ When adding a new hardware category (e.g., `desktop-cpu/`, `desktop-gpu/`, `tabl
 1. Create an independent kebab-case subdirectory at repo root with its own `index.html` and data files.
 2. Include a `← 数码天梯` link back to `../index.html`.
 3. Add a matching card to `.grid` in root `index.html` and update the count (`02 / LADDERS` → `03 / LADDERS`) and `README.md` table.
-4. Keep every ladder decoupled — avoid tight cross-directory runtime coupling and keep all paths relative (`./` or `../`) so renaming the repo to `soc-ladder` never breaks GitHub Pages.
+4. Keep every ladder decoupled — avoid tight cross-directory runtime coupling and keep all paths relative (`./` or `../`) for deployment under `/soc-ladder/` on GitHub Pages.
 
 ## 2. Hard Data Integrity Invariants (DO NOT VIOLATE)
 
-### Apple Silicon Ladder (`apple-silicon/`)
+### Apple Silicon notebook rankings (`apple-silicon/`)
 1. **Never mix Geekbench 7 scores into `apple-silicon/data.csv`** — all entries MUST remain Geekbench 6 CPU & Metal.
 2. Preserve UTF-8 CSV structure (`chip,gen,tier,cpu_cores,gpu_cores,models,single,multi,metal,estimated`) and flag estimated metrics using `s` / `m` / `g` in `estimated`.
 
