@@ -8,7 +8,7 @@
     "source": "Notebookcheck Lab (Pixel 10 Pro / XL 评测, 2026.12)",
     "url": "https://www.notebookcheck.net/Google-Tensor-G5-Processor-Benchmarks-and-Specs.1100879.0.html",
     "evidence": "Notebookcheck 实测：GB6.7 单核中位 2308 (均值 2302，较骁龙 8 Gen3 高 5.0%)、GB7.0 单核 2010 (为 Tensor G6 2293 的 87.7%)；1×3.78GHz Cortex-X4 + 5×3.05GHz A725 + 2×2.25GHz A520 (TSMC N3E)。",
-    "method": "大核采用 Cortex-X4 实测包络按 Notebookcheck 对 8 Gen3 / Tensor G6 双锚点均值 (1.045× 8 Gen3、TSMC N3E 功耗系数 0.92×) 标定；中核采用同制程 N3E 3.05GHz Cortex-A725 曲线标定。"
+    "method": "模型估算，非目标芯片该负载逐点功耗实测。下列系数为生成模型假设，非独立测得的功耗比；截断不足两点时以缩放后的首尾点构造估算端点；外部跑分仅作为参考锚点，尚无独立曲线误差验证。INT/large ← 骁龙 8 Gen3 INT：功耗 ×0.920；性能 ×1.045；母本功耗上限比例 1.000。INT/medium ← 玄戒 O1 INT：功耗 ×0.960；性能 ×0.950；母本功耗上限比例 1.000。INT/small ← 骁龙 8 Gen3 INT：功耗 ×0.900；性能 ×1.020；母本功耗上限比例 1.000。FP/large ← 骁龙 8 Gen3 FP：功耗 ×0.920；性能 ×1.065；母本功耗上限比例 1.000。FP/medium ← 玄戒 O1 FP：功耗 ×0.960；性能 ×0.950；母本功耗上限比例 1.000。FP/small ← 骁龙 8 Gen3 FP：功耗 ×0.900；性能 ×1.020；母本功耗上限比例 1.000。"
   },
   "curves": [
     {
@@ -20,7 +20,16 @@
         "coreName": "Cortex-X4 3.78GHz (NBC标定)",
         "thirdParty": true,
         "source": "Notebookcheck Lab (Pixel 10 Pro / XL 评测, 2026.12)",
-        "url": "https://www.notebookcheck.net/Google-Tensor-G5-Processor-Benchmarks-and-Specs.1100879.0.html"
+        "url": "https://www.notebookcheck.net/Google-Tensor-G5-Processor-Benchmarks-and-Specs.1100879.0.html",
+        "estimated": true,
+        "calibration": {
+          "donor": "骁龙 8 Gen3",
+          "donorCurveId": 16158,
+          "donorTest": "INT",
+          "powerScale": 0.92,
+          "scoreScale": 1.045,
+          "powerClip": 1.0
+        }
       },
       "points": [
         [0.6624, 1.5515],
@@ -64,7 +73,16 @@
         "coreName": "Cortex-A725 3.05GHz (NBC标定)",
         "thirdParty": true,
         "source": "Notebookcheck Lab (Pixel 10 Pro / XL 评测, 2026.12)",
-        "url": "https://www.notebookcheck.net/Google-Tensor-G5-Processor-Benchmarks-and-Specs.1100879.0.html"
+        "url": "https://www.notebookcheck.net/Google-Tensor-G5-Processor-Benchmarks-and-Specs.1100879.0.html",
+        "estimated": true,
+        "calibration": {
+          "donor": "玄戒 O1",
+          "donorCurveId": 16238,
+          "donorTest": "INT",
+          "powerScale": 0.96,
+          "scoreScale": 0.95,
+          "powerClip": 1.0
+        }
       },
       "points": [
         [0.3264, 0.7786],
@@ -108,7 +126,16 @@
         "coreName": "Cortex-A520 2.25GHz (NBC标定)",
         "thirdParty": true,
         "source": "Notebookcheck Lab (Pixel 10 Pro / XL 评测, 2026.12)",
-        "url": "https://www.notebookcheck.net/Google-Tensor-G5-Processor-Benchmarks-and-Specs.1100879.0.html"
+        "url": "https://www.notebookcheck.net/Google-Tensor-G5-Processor-Benchmarks-and-Specs.1100879.0.html",
+        "estimated": true,
+        "calibration": {
+          "donor": "骁龙 8 Gen3",
+          "donorCurveId": 16162,
+          "donorTest": "INT",
+          "powerScale": 0.9,
+          "scoreScale": 1.02,
+          "powerClip": 1.0
+        }
       },
       "points": [
         [0.198, 0.3688],
@@ -152,7 +179,16 @@
         "coreName": "Cortex-X4 3.78GHz (NBC标定)",
         "thirdParty": true,
         "source": "Notebookcheck Lab (Pixel 10 Pro / XL 评测, 2026.12)",
-        "url": "https://www.notebookcheck.net/Google-Tensor-G5-Processor-Benchmarks-and-Specs.1100879.0.html"
+        "url": "https://www.notebookcheck.net/Google-Tensor-G5-Processor-Benchmarks-and-Specs.1100879.0.html",
+        "estimated": true,
+        "calibration": {
+          "donor": "骁龙 8 Gen3",
+          "donorCurveId": 16159,
+          "donorTest": "FP",
+          "powerScale": 0.92,
+          "scoreScale": 1.065,
+          "powerClip": 1.0
+        }
       },
       "points": [
         [0.8924, 2.1399],
@@ -196,7 +232,16 @@
         "coreName": "Cortex-A725 3.05GHz (NBC标定)",
         "thirdParty": true,
         "source": "Notebookcheck Lab (Pixel 10 Pro / XL 评测, 2026.12)",
-        "url": "https://www.notebookcheck.net/Google-Tensor-G5-Processor-Benchmarks-and-Specs.1100879.0.html"
+        "url": "https://www.notebookcheck.net/Google-Tensor-G5-Processor-Benchmarks-and-Specs.1100879.0.html",
+        "estimated": true,
+        "calibration": {
+          "donor": "玄戒 O1",
+          "donorCurveId": 16242,
+          "donorTest": "FP",
+          "powerScale": 0.96,
+          "scoreScale": 0.95,
+          "powerClip": 1.0
+        }
       },
       "points": [
         [0.4032, 0.9638],
@@ -240,7 +285,16 @@
         "coreName": "Cortex-A520 2.25GHz (NBC标定)",
         "thirdParty": true,
         "source": "Notebookcheck Lab (Pixel 10 Pro / XL 评测, 2026.12)",
-        "url": "https://www.notebookcheck.net/Google-Tensor-G5-Processor-Benchmarks-and-Specs.1100879.0.html"
+        "url": "https://www.notebookcheck.net/Google-Tensor-G5-Processor-Benchmarks-and-Specs.1100879.0.html",
+        "estimated": true,
+        "calibration": {
+          "donor": "骁龙 8 Gen3",
+          "donorCurveId": 16163,
+          "donorTest": "FP",
+          "powerScale": 0.9,
+          "scoreScale": 1.02,
+          "powerClip": 1.0
+        }
       },
       "points": [
         [0.234, 0.4013],

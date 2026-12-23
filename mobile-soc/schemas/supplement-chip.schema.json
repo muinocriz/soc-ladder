@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "supplement-chip.schema.json",
   "title": "Third-Party Calibrated SoC Supplement File",
-  "description": "Per-chip third-party benchmark supplement with mandatory provenance metadata.",
+  "description": "Model-estimated supplement with external benchmark reference and reproducible donor calibration.",
   "type": "object",
   "required": ["slug", "name", "provenance", "curves"],
   "additionalProperties": false,
@@ -38,9 +38,23 @@
           "test": { "type": "string", "enum": ["INT", "FP", "GB6", "GB7", "SNL"] },
           "meta": {
             "type": "object",
-            "required": ["thirdParty", "source"],
+            "required": ["thirdParty", "source", "estimated", "calibration"],
             "properties": {
               "thirdParty": { "const": true },
+              "estimated": { "const": true },
+              "calibration": {
+                "type": "object",
+                "required": ["donor", "donorCurveId", "donorTest", "powerScale", "scoreScale", "powerClip"],
+                "additionalProperties": false,
+                "properties": {
+                  "donor": { "type": "string", "minLength": 1 },
+                  "donorCurveId": { "oneOf": [{ "type": "string", "minLength": 1 }, { "type": "integer" }] },
+                  "donorTest": { "enum": ["INT", "FP", "GB6", "GB7", "SNL"] },
+                  "powerScale": { "type": "number", "exclusiveMinimum": 0 },
+                  "scoreScale": { "type": "number", "exclusiveMinimum": 0 },
+                  "powerClip": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 }
+                }
+              },
               "source": { "type": "string", "minLength": 1 }
             }
           },

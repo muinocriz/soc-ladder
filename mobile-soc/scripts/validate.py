@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Validate per-chip raw/supplement JSON files, provenance rules, and bundle consistency."""
 import json
+import math
+from calibration import calibrate_points, describe_method
 import sys
 from pathlib import Path
 
@@ -43,6 +45,7 @@ def main():
 
     raw_curve_total = 0
     raw_tests_by_chip = {}
+    raw_by_id = {}
     for fp in raw_files:
         doc = json.loads(fp.read_text(encoding='utf-8'))
         for key in ('slug', 'name', 'group', 'curves'):
@@ -57,11 +60,16 @@ def main():
             if c.get('meta', {}).get('thirdParty'):
                 fail(f'{fp.name}: raw chip file must NEVER contain thirdParty=true curves')
             check_points(c['points'], f'{fp.name}:{c["test"]}')
+            if c['id'] in raw_by_id:
+                fail(f'{fp.name}: duplicate raw curve ID {c["id"]}')
+            raw_by_id[c['id']] = (doc['name'], c)
             tests.add(c['test'])
             raw_curve_total += 1
         raw_tests_by_chip[doc['name']] = tests
 
     supp_curve_total = 0
+    expected_supp_curves = {}
+    expected_supp_meta = {}
     for fp in supp_files:
         doc = json.loads(fp.read_text(encoding='utf-8'))
         for key in ('slug', 'name', 'provenance', 'curves'):
@@ -76,6 +84,7 @@ def main():
         if not prov['url'].startswith('https://'):
             fail(f'supplement/{fp.name}: provenance url must start with https://')
         existing_raw = raw_tests_by_chip.get(doc['name'], set())
+        expected_supp_meta[doc['name']] = prov
         for c in doc['curves']:
             if c['test'] not in VALID_TESTS:
                 fail(f'supplement/{fp.name}: invalid test "{c["test"]}"')
@@ -84,7 +93,29 @@ def main():
             if not c.get('meta', {}).get('thirdParty'):
                 fail(f'supplement/{fp.name}: supplement curve must set meta.thirdParty=true')
             check_points(c['points'], f'supplement/{fp.name}:{c["test"]}')
+            meta = c['meta']
+            cal = meta.get('calibration')
+            ctx = f'supplement/{fp.name}:{c["id"]}'
+            if meta.get('estimated') is not True or not isinstance(cal, dict):
+                fail(f'{ctx}: missing explicit estimate/calibration metadata')
+            donor = raw_by_id.get(cal.get('donorCurveId'))
+            if not donor or donor[0] != cal.get('donor') or donor[1]['test'] != cal.get('donorTest'):
+                fail(f'{ctx}: donor curve provenance mismatch')
+            for key in ('powerScale', 'scoreScale', 'powerClip'):
+                val = cal.get(key)
+                if type(val) not in (int, float) or not math.isfinite(val) or val <= 0:
+                    fail(f'{ctx}: invalid calibration {key}')
+            if cal['powerClip'] > 1:
+                fail(f'{ctx}: powerClip exceeds donor range')
+            expected = calibrate_points(donor[1]['points'], cal['powerScale'], cal['scoreScale'], cal['powerClip'])
+            if c['points'] != expected:
+                fail(f'{ctx}: points do not match donor and calibration coefficients')
+            if c['id'] in expected_supp_curves:
+                fail(f'{ctx}: duplicate estimated curve ID')
+            expected_supp_curves[c['id']] = {**c, 'name': doc['name']}
             supp_curve_total += 1
+        if prov['method'] != describe_method(doc['curves']):
+            fail(f'supplement/{fp.name}: displayed method does not match calibration coefficients')
 
     # Verify compiled bundles match source files
     raw_bundle = json.loads((ROOT / 'data' / 'bundle' / 'raw-curves.json').read_text(encoding='utf-8'))
@@ -96,10 +127,13 @@ def main():
     if len(supp_bundle['meta']) != len(supp_files):
         fail(f'bundle supplement meta count ({len(supp_bundle["meta"])}) != supplement files ({len(supp_files)})')
 
+    if supp_bundle['meta'] != expected_supp_meta or {c['id']: c for c in supp_bundle['curves']} != expected_supp_curves:
+        fail('supplement bundle content differs from source; run scripts/build_bundle.py')
+
     print(
         f'OK: {len(raw_files)} raw chips ({raw_curve_total} curves), '
         f'{len(supp_files)} supplement chips ({supp_curve_total} curves), '
-        f'all schemas & bundles verified.'
+        f'provenance, calibration points and bundle consistency verified (not independent accuracy).'
     )
 
 

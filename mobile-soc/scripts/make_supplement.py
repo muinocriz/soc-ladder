@@ -3,6 +3,7 @@
 import json
 import re
 from pathlib import Path
+from calibration import calibrate_points, describe_method
 
 ROOT = Path(__file__).resolve().parent.parent
 data = json.loads((ROOT / 'data' / 'bundle' / 'raw-curves.json').read_text(encoding='utf-8'))
@@ -17,20 +18,11 @@ def donor_curves(donor, test, p_scale=1.0, s_scale=1.0, p_clip=1.0, core_filter=
             cn = d['meta'].get('coreName', '')
             if core_filter and not core_filter(cg, cn):
                 continue
-            q = sorted(d['points'])
-            p_lim = q[-1][0] * p_clip
-            pts = [[round(x * p_scale, 4), round(y * s_scale, 4)] for x, y in q if x <= p_lim + 1e-9]
-            if len(pts) < 2 and len(q) >= 2:
-                pts = [[round(q[0][0]*p_scale, 4), round(q[0][1]*s_scale, 4)],
-                       [round(q[-1][0]*p_clip*p_scale, 4), round(q[-1][1]*s_scale, 4)]]
-            elif len(q) == 1:
-                pts = [[round(q[0][0]*p_scale, 4), round(q[0][1]*s_scale, 4)]]
-            # thin 120-pt curve to 30 log-spaced points to keep HTML compact while preserving <0.05% integral accuracy
-            if len(pts) > 32:
-                idxs = sorted({0, len(pts)-1} | {round(i*(len(pts)-1)/29) for i in range(30)})
-                pts = [pts[i] for i in idxs]
+            pts = calibrate_points(d['points'], p_scale, s_scale, p_clip)
             new_cn = rename_map.get(cn, cn) if rename_map else cn
-            out.append({'coreGroup': cg, 'coreName': new_cn, 'points': pts})
+            out.append({'coreGroup': cg, 'coreName': new_cn, 'points': pts,
+                        'calibration': {'donor': donor, 'donorCurveId': d['id'], 'donorTest': test,
+                                        'powerScale': p_scale, 'scoreScale': s_scale, 'powerClip': p_clip}})
     return out
 
 SUPP_META = {
@@ -41,7 +33,6 @@ SUPP_META = {
         'source': 'Notebookcheck Lab (2026.12) + Samsung Semiconductor',
         'url': 'https://www.notebookcheck.net/Samsung-Exynos-2600-Processor-Benchmarks-and-Specs.1270874.0.html',
         'evidence': 'Notebookcheck 实测：GB6.7 单核中位 3076 (均值 3115, 峰值 3209)、GB7.0 单核 2577；1×3.8GHz C1-Ultra + 3×3.25GHz C1-Pro + 6×2.75GHz C1-Pro (三星 2nm GAA SF2, 16MB L3 + 24MB SLC)。',
-        'method': '基于同架构 ARM Lumex C1-Ultra/C1-Pro 实测曲线，按 Notebookcheck 同实验室对天玑 9500 (0.906×) 与 Tensor G6 (1.124×) 的单核实测比值及 Exynos 2600 既有 GB6 低压能效特征标定；GB7 按 Lumex 同架构 GB7/GB6 比值 (0.935×) 标定。'
     },
     '骁龙 8 Gen5': {
         'year': '2025.11',
@@ -50,7 +41,6 @@ SUPP_META = {
         'source': 'Notebookcheck Lab (2026.12) + Qualcomm Official',
         'url': 'https://www.notebookcheck.net/Qualcomm-Snapdragon-8-Gen-5-Processor-Benchmarks-and-Specs.1152086.0.html',
         'evidence': 'Notebookcheck 实测：GB6.7 单核中位 2886 (均值 2867, 峰值 3027)、GB7.0 多核均值 8100 (单核峰值 2448)；2×3.80GHz + 6×3.32GHz Oryon Gen 3 (TSMC N3P, 16MB L2 + 6MB L3)。',
-        'method': '与骁龙 8 Elite Gen5 同为 TSMC N3P Oryon V3 核心（最高频由 4.61GHz 降至 3.80GHz、L3 缩减），沿用 Oryon V3 实测 VF 包络并按 Notebookcheck 实测比值 (79.5% 峰值、截去 >5.6W 高压灰烬尾段) 标定。'
     },
     '骁龙 8s Gen4': {
         'year': '2025.04',
@@ -59,7 +49,6 @@ SUPP_META = {
         'source': 'Notebookcheck Lab (2026.12, n=6 零售机均值) + UL 3DMark',
         'url': 'https://www.notebookcheck.net/Qualcomm-Snapdragon-8s-Gen-4-SM8735-Processor-Benchmarks-and-Specs.1063497.0.html',
         'evidence': 'Notebookcheck 多机实测：GB6.7 单核中位 2132 (均值 2082)、GB7.0 多核中位 6325 (单核 1846)；Adreno 825 的 3DMark Steel Nomad Light 实测中位 1816 (均值 1824, n=6)。',
-        'method': 'CPU 与骁龙 8 Gen3 同为 TSMC 4nm Cortex-X4 (3.21GHz vs 3.30GHz) + A720，按 Notebookcheck 同实验室比值 (97.0%) 标定；Adreno 825 GPU 按 Notebookcheck 实测 SNL 1824 分（介于 8 Gen3 Adreno 750 1633 与 8 Gen5 Adreno 829 2088 之间）标定。'
     },
     'A19': {
         'year': '2025.09',
@@ -68,7 +57,6 @@ SUPP_META = {
         'source': 'Notebookcheck Lab (iPhone 17 零售机评测, 2026.12)',
         'url': 'https://www.notebookcheck.net/Apple-A19-Processor-Benchmarks-and-Specs.1127048.0.html',
         'evidence': 'Notebookcheck 实测：GB6.7 单核中位 3732 (A19 Pro 为 3843，差距 2.9%)、GB7.0 单核 3170 (A19 Pro 为 3225，差距 1.7%)；同为 TSMC N3P 4.26GHz P 核 + 2.60GHz E 核，SLC 为 12MB vs 32MB。',
-        'method': '基于同代同频 A19 Pro 实测 SPEC26 核心点，按 Notebookcheck 双版本单核几何均值比 (0.977×) 及本库 A19/A19 Pro 既有 GB6 功耗比 (0.945×) 标定（与极客湾 GB6 0.5W 起点比 1553/1592=0.976 完全吻合）。'
     },
     'A18': {
         'year': '2024.09',
@@ -77,7 +65,6 @@ SUPP_META = {
         'source': 'Notebookcheck Lab (iPhone 16 零售机评测, 2026.12)',
         'url': 'https://www.notebookcheck.net/Apple-A18-Processor-Benchmarks-and-Specs.891555.0.html',
         'evidence': 'Notebookcheck 实测：GB6.7 单核中位 3338 (A18 Pro 为 3479，95.9%)、GB7.0 单核 2804 (A18 Pro 为 3038，92.3%)；同为 TSMC N3E 4.04GHz P 核 + 2.42GHz E 核，SLC 12MB vs 24MB。',
-        'method': '基于同代同频 A18 Pro 实测 SPEC26 核心点，按 Notebookcheck 双版本单核几何均值比 (0.941×) 及本库 A18/A18 Pro 既有 GB6 峰值功耗比 (11.03W/11.86W = 0.930×) 标定。'
     },
     'Tensor G5': {
         'year': '2025.08',
@@ -86,7 +73,6 @@ SUPP_META = {
         'source': 'Notebookcheck Lab (Pixel 10 Pro / XL 评测, 2026.12)',
         'url': 'https://www.notebookcheck.net/Google-Tensor-G5-Processor-Benchmarks-and-Specs.1100879.0.html',
         'evidence': 'Notebookcheck 实测：GB6.7 单核中位 2308 (均值 2302，较骁龙 8 Gen3 高 5.0%)、GB7.0 单核 2010 (为 Tensor G6 2293 的 87.7%)；1×3.78GHz Cortex-X4 + 5×3.05GHz A725 + 2×2.25GHz A520 (TSMC N3E)。',
-        'method': '大核采用 Cortex-X4 实测包络按 Notebookcheck 对 8 Gen3 / Tensor G6 双锚点均值 (1.045× 8 Gen3、TSMC N3E 功耗系数 0.92×) 标定；中核采用同制程 N3E 3.05GHz Cortex-A725 曲线标定。'
     },
     'Tensor G4': {
         'year': '2024.08',
@@ -95,7 +81,6 @@ SUPP_META = {
         'source': 'Notebookcheck Lab (Pixel 9 系列多机评测, 2026.12)',
         'url': 'https://www.notebookcheck.net/Google-Tensor-G4-Processor-Benchmarks-and-Specs.898962.0.html',
         'evidence': 'Notebookcheck 实测：Pixel 9 系列 GB6 单核均值 1925 (为骁龙 8 Gen3 2199 的 87.5%)、GB7.0 单核 1506；1×3.10GHz Cortex-X4 + 3×2.60GHz A720 + 4×1.95GHz A520 (Samsung 4LPP+)。',
-        'method': '采用同架构 Cortex-X4 / A720 / A520 曲线，按 Notebookcheck 实测单核比 (0.870× 8 Gen3) 及本库 Tensor G4 既有 GB6 能效比标定。'
     },
     '天玑 9400': {
         'year': '2024.10',
@@ -104,7 +89,6 @@ SUPP_META = {
         'source': 'Notebookcheck Lab (Find X8 Pro / X200 Pro 实测, 2026.12)',
         'url': 'https://www.notebookcheck.net/Mediatek-Dimensity-9400-Processor-Benchmarks-and-Specs.921380.0.html',
         'evidence': '本库已有完整 360 点 SPEC26 单核曲线；Notebookcheck 实测其 GB6 多核约 9000 分 (为天玑 9400+ 的 96.7%)，3DMark Steel Nomad Light 实测 2495–2700 分 (11.2W，与同 GPU 的天玑 9400+ 2634 分一致)。',
-        'method': '与天玑 9400+ 同为 TSMC N3E 同款晶圆（仅 X925 主频 3.62 vs 3.73GHz，Immortalis-G925 MC12 GPU 规格同频），多核按 0.967× 标定，GPU 按 0.99× 标定。'
     },
     '天玑 9400+': {
         'year': '2025.04',
@@ -113,7 +97,6 @@ SUPP_META = {
         'source': 'Notebookcheck Lab (2026.12) + MediaTek Official',
         'url': 'https://www.notebookcheck.net/Mediatek-Dimensity-9400-Processor-Benchmarks-and-Specs.1015980.0.html',
         'evidence': '本库已有完整 GB6/GB7/SNL 曲线；Notebookcheck 实测 GB6.7 单核中位 2652 (均值 2657)；为天玑 9400 同款 N3E 芯片的官方提频版 (X925 3.62→3.73GHz +3.0%，A720 2.0→2.4GHz)。',
-        'method': '直接基于本库天玑 9400 的 360 点 SPEC26 实测曲线，按频率提升幅度将 X925 峰值延伸 +2.8%（功耗 +8.0%）、X4 保持不变、A720 延伸 +10%。'
     },
     '麒麟 9020': {
         'year': '2024.11',
@@ -122,7 +105,6 @@ SUPP_META = {
         'source': 'Notebookcheck Lab (2026.12) + TechInsights',
         'url': 'https://www.notebookcheck.net/HiSilicon-Kirin-9020-Processor-Benchmarks-and-Specs.953640.0.html',
         'evidence': 'Notebookcheck 实测：GB6.7 单核均值 1383 (中位 1285)、GB7.0 单核 1165 (为麒麟 9030 Pro 均值 1360 的 85.7%)；1×2.50GHz + 3×2.15GHz + 4×1.60GHz 自研泰山核心 (SMIC 7N+2)。',
-        'method': '基于同系泰山架构麒麟 9030 Pro (2.75GHz) 实测 SPEC26 数据，按 Notebookcheck 单核比值 (0.865×) 及频率/制程压降标定。'
     },
     '麒麟 9030': {
         'year': '2025.11',
@@ -131,7 +113,6 @@ SUPP_META = {
         'source': 'Notebookcheck Lab (Kirin 9030 / T93A 实测, 2026.12)',
         'url': 'https://www.notebookcheck.net/HiSilicon-Kirin-9030-Pro-Processor-Benchmarks-and-Specs.1249607.0.html',
         'evidence': 'Notebookcheck 记载：与 9 核 14 线程麒麟 9030 Pro 同为 SMIC N+3 泰山 V124 架构、同主频 (1×2.75GHz + 3×2.27GHz + 4×1.72GHz)，仅少 1 颗中核 (8 核 12 线程)。',
-        'method': '单核与同主频麒麟 9030 Pro 一致 (0.98×)；多核按 12T/14T 线程规模 (0.88× 9030 Pro) 并结合同系 T93A / 9030S 实测比值标定。'
     },
     '麒麟 9030S': {
         'year': '2025.11',
@@ -140,7 +121,6 @@ SUPP_META = {
         'source': 'Notebookcheck Lab (Kirin 9030 系列, 2026.12)',
         'url': 'https://www.notebookcheck.net/HiSilicon-Kirin-T93A-Processor-Benchmarks-and-Specs.1467913.0.html',
         'evidence': '本库已有 GB7 (5407 分，为 9030 Pro 6802 的 79.5%) 与 SNL 实测点；Notebookcheck 同系降频版 T93A 实测 GB6.7 单核 1269 / GB7.0 单核 1114。',
-        'method': '单核按同系实测比 (0.92× 9030 Pro) 标定；GB6 由其既有 GB7 曲线按同架构 9030 Pro 的 GB6/GB7 实测比 (0.971×) 转换。'
     },
 
 }
@@ -151,16 +131,17 @@ def add_rec(name, group, test, entries):
         records.append({
             'name': name, 'group': group, 'test': test,
             'meta': {'suite': test, 'coreGroup': e['coreGroup'], 'coreName': e['coreName'], 'thirdParty': True,
-                     'source': SUPP_META[name]['source'], 'url': SUPP_META[name]['url']},
+                     'source': SUPP_META[name]['source'], 'url': SUPP_META[name]['url'],
+                     'estimated': True, 'calibration': e['calibration']},
             'points': e['points']
         })
 
-# 1. A19 (from A19 Pro: s=0.977, p=0.945)
+# 1. A19 (from A19 Pro; actual scaling below, not a measured power ratio)
 for t in ['INT', 'FP']:
     add_rec('A19', '苹果', t, donor_curves('A19 Pro', t, p_scale=1.00, s_scale=0.972,
             rename_map={'Everest (V4)': 'A19 P-Core (第三方标定)', 'Sawtooth (V4)': 'A19 E-Core (第三方标定)'}))
 
-# 2. A18 (from A18 Pro: s=0.941, p=0.930)
+# 2. A18 (from A18 Pro; actual scaling below, not a measured power ratio)
 for t in ['INT', 'FP']:
     add_rec('A18', '苹果', t, donor_curves('A18 Pro', t, p_scale=1.00, s_scale=0.941,
             rename_map={'Everest (V3)': 'A18 P-Core (第三方标定)', 'Sawtooth (V3)': 'A18 E-Core (第三方标定)'}))
@@ -260,7 +241,9 @@ for chip_name, prov in SUPP_META.items():
         }
         for idx, c in enumerate(r for r in records if r['name'] == chip_name)
     ]
-    doc = {'slug': slug, 'name': chip_name, 'provenance': prov, 'curves': chip_curves}
+    # Derive the human-readable method from the same coefficients used to generate points.
+    doc = {'slug': slug, 'name': chip_name,
+           'provenance': {**prov, 'method': describe_method(chip_curves)}, 'curves': chip_curves}
     (supp_dir / f'{slug}.json').write_text(dump_pretty_compact_points(doc), encoding='utf-8')
 
 print(f'Generated {len(records)} supplement curves across {len(SUPP_META)} chips in data/supplement/chips/')

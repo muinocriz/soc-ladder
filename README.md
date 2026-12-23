@@ -47,7 +47,7 @@
 
 ## 02 · 手机芯片 DVFS 全频段综合天梯 (`mobile-soc/`)
 
-基于 **主板功耗（W）– 性能分数（S）DVFS 能效包络曲线** 构建的手机处理器综合性能评估与可视化系统。覆盖 38 款手机 SoC（极客湾 `socpk.com` 200 条原始实测曲线 + 近两年 12 颗缺项芯片的 68 条海外权威实验室标定补齐曲线）。
+基于 **主板功耗（W）– 性能分数（S）DVFS 能效包络曲线** 构建的手机处理器综合性能评估与可视化系统。覆盖 38 款手机 SoC（极客湾 `socpk.com` 200 条原始实测曲线 + 近两年 12 颗缺项芯片的 68 条基于第三方跑分参考与母本曲线生成的估算曲线）。
 
 ### 核心特性
 
@@ -56,10 +56,10 @@
   2. **三频段 CMOS 物理加权积分**：区分 **低频近阈值能效区**、**中频机身持续甜点区**、**高频冲刺区**，默认在手机脉冲热上限（`6 / 12 / 9.5 W`）截断，滤除实验室 20W+ 灰烬刷分。
   3. **全量程同代锚点消偏**：对缺少低功率段芯片做锚点对数消偏，定标 **骁龙 8 Gen2 = 100**。
   4. **基准无关三维合成**：支持几何平均（推荐）、调和平均（木桶短板敏感）与算术平均，输出 16 套场景 × 散热组合稳健名次区间。
-- **原始数据与第三方补齐严格隔离**：
-  - 顶部支持一键切换 **「启用第三方实测补齐（30 颗完整入榜）」** ↔ **「仅极客湾原始曲线（18 颗）」**。
+- **原始实测来源与模型估算严格隔离**：
+  - 顶部支持一键切换 **「仅极客湾原始实测（默认，默认权重下 18 颗完整入榜）」** ↔ **「第三方实测锚点标定（含估算，默认权重下 30 颗完整入榜）」**。
   - 全量程锚点与基准仅使用原始曲线，切换补齐开关时原 18 颗完整芯片分数 **零漂移（0.00 变动）**。
-  - 内置 **「近两年芯片第三方补齐溯源表（12 颗）」**，详列 Notebookcheck 欧洲实验室 / UL 3DMark / Geekbench 原始实测分、测试零售机型、同架构标定依据与直达来源链接。
+  - 内置 **「第三方跑分参考与估算溯源表」**，外部跑分是参考锚点，68 条补齐曲线由母本曲线缩放及截断生成，并非目标芯片逐点测量。每条估算记录公开母本、实际生成系数及参考链接；尚未独立验证拟合误差，16 态名次范围仅是权重与散热选择的敏感性。
 
 ### 双层 JSON 数据结构（GitHub 协作 + 静态托管）
 
@@ -75,7 +75,7 @@ mobile-soc/
 │   ├── versions.json                 # 上游极客湾三张图表版本哈希
 │   ├── manifest.json                 # 38 颗芯片索引清单
 │   ├── raw/chips/<slug>.json         # 【源码层】38 个极客湾原始实测文件（PR Diff 清晰）
-│   ├── supplement/chips/<slug>.json  # 【源码层】12 个海外权威补齐文件（含 provenance）
+│   ├── supplement/chips/<slug>.json  # 【源码层】12 个模型估算文件（含 provenance 与 calibration）
 │   └── bundle/                       # 【运行时层】由脚本打包，浏览器 3 次并行 fetch 加载
 │       ├── raw-curves.json
 │       └── supplement.json
@@ -91,7 +91,9 @@ mobile-soc/
 
 ```bash
 cd mobile-soc
-# 编辑 data/raw/chips/<slug>.json 或 data/supplement/chips/<slug>.json 后：
+# 修改原始曲线或估算生成器后，先编译母本、再生成估算曲线：
+python3 scripts/build_bundle.py
+python3 scripts/make_supplement.py
 python3 scripts/build_bundle.py
 python3 scripts/validate.py
 ```
@@ -116,7 +118,7 @@ python3 -m http.server 8080
 ## 数据来源与特别鸣谢
 
 - **Apple Silicon 天梯**：数据参考 EveryMac、Notebookcheck、MacRumors、gpu-monkey。
-- **手机芯片 DVFS 天梯**：原始实测曲线来自 [极客湾 Geekerwan (`socpk.com`)](https://socpk.com/)；近两年缺失项实测溯源来自 [Notebookcheck Mobile SoC Database](https://www.notebookcheck.net/Mobile-Processors-Benchmark-List.2436.0.html)、[UL 3DMark](https://www.3dmark.com/) 与 [Primate Labs Geekbench Browser](https://browser.geekbench.com/)。
+- **手机芯片 DVFS 天梯**：原始实测曲线来自 [极客湾 Geekerwan (`socpk.com`)](https://socpk.com/)；估算用的外部跑分参考来自 [Notebookcheck Mobile SoC Database](https://www.notebookcheck.net/Mobile-Processors-Benchmark-List.2436.0.html)、[UL 3DMark](https://www.3dmark.com/) 与 [Primate Labs Geekbench Browser](https://browser.geekbench.com/)。
 - 特别感谢 [@zhoulin12138](https://github.com/zhoulin12138) 为本项目提供的思路、辅导与支持。
 
 ## License

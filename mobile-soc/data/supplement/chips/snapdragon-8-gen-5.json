@@ -8,7 +8,7 @@
     "source": "Notebookcheck Lab (2026.12) + Qualcomm Official",
     "url": "https://www.notebookcheck.net/Qualcomm-Snapdragon-8-Gen-5-Processor-Benchmarks-and-Specs.1152086.0.html",
     "evidence": "Notebookcheck 实测：GB6.7 单核中位 2886 (均值 2867, 峰值 3027)、GB7.0 多核均值 8100 (单核峰值 2448)；2×3.80GHz + 6×3.32GHz Oryon Gen 3 (TSMC N3P, 16MB L2 + 6MB L3)。",
-    "method": "与骁龙 8 Elite Gen5 同为 TSMC N3P Oryon V3 核心（最高频由 4.61GHz 降至 3.80GHz、L3 缩减），沿用 Oryon V3 实测 VF 包络并按 Notebookcheck 实测比值 (79.5% 峰值、截去 >5.6W 高压灰烬尾段) 标定。"
+    "method": "模型估算，非目标芯片该负载逐点功耗实测。下列系数为生成模型假设，非独立测得的功耗比；截断不足两点时以缩放后的首尾点构造估算端点；外部跑分仅作为参考锚点，尚无独立曲线误差验证。INT/super ← 骁龙 8 Elite Gen5 INT：功耗 ×0.980；性能 ×0.965；母本功耗上限比例 0.620。INT/medium ← 骁龙 8 Elite Gen5 INT：功耗 ×0.960；性能 ×0.965；母本功耗上限比例 0.820。FP/super ← 骁龙 8 Elite Gen5 FP：功耗 ×0.980；性能 ×0.965；母本功耗上限比例 0.620。FP/medium ← 骁龙 8 Elite Gen5 FP：功耗 ×0.960；性能 ×0.965；母本功耗上限比例 0.820。GB7/整芯片 ← 骁龙 8 Gen5 GB6：功耗 ×0.980；性能 ×0.935；母本功耗上限比例 1.000。"
   },
   "curves": [
     {
@@ -20,7 +20,16 @@
         "coreName": "Oryon V3 3.8GHz (NBC标定)",
         "thirdParty": true,
         "source": "Notebookcheck Lab (2026.12) + Qualcomm Official",
-        "url": "https://www.notebookcheck.net/Qualcomm-Snapdragon-8-Gen-5-Processor-Benchmarks-and-Specs.1152086.0.html"
+        "url": "https://www.notebookcheck.net/Qualcomm-Snapdragon-8-Gen-5-Processor-Benchmarks-and-Specs.1152086.0.html",
+        "estimated": true,
+        "calibration": {
+          "donor": "骁龙 8 Elite Gen5",
+          "donorCurveId": 16147,
+          "donorTest": "INT",
+          "powerScale": 0.98,
+          "scoreScale": 0.965,
+          "powerClip": 0.62
+        }
       },
       "points": [
         [0.7252, 1.5827],
@@ -64,7 +73,16 @@
         "coreName": "Oryon V3 3.32GHz (NBC标定)",
         "thirdParty": true,
         "source": "Notebookcheck Lab (2026.12) + Qualcomm Official",
-        "url": "https://www.notebookcheck.net/Qualcomm-Snapdragon-8-Gen-5-Processor-Benchmarks-and-Specs.1152086.0.html"
+        "url": "https://www.notebookcheck.net/Qualcomm-Snapdragon-8-Gen-5-Processor-Benchmarks-and-Specs.1152086.0.html",
+        "estimated": true,
+        "calibration": {
+          "donor": "骁龙 8 Elite Gen5",
+          "donorCurveId": 16152,
+          "donorTest": "INT",
+          "powerScale": 0.96,
+          "scoreScale": 0.965,
+          "powerClip": 0.82
+        }
       },
       "points": [
         [0.24, 0.4584],
@@ -108,7 +126,16 @@
         "coreName": "Oryon V3 3.8GHz (NBC标定)",
         "thirdParty": true,
         "source": "Notebookcheck Lab (2026.12) + Qualcomm Official",
-        "url": "https://www.notebookcheck.net/Qualcomm-Snapdragon-8-Gen-5-Processor-Benchmarks-and-Specs.1152086.0.html"
+        "url": "https://www.notebookcheck.net/Qualcomm-Snapdragon-8-Gen-5-Processor-Benchmarks-and-Specs.1152086.0.html",
+        "estimated": true,
+        "calibration": {
+          "donor": "骁龙 8 Elite Gen5",
+          "donorCurveId": 16151,
+          "donorTest": "FP",
+          "powerScale": 0.98,
+          "scoreScale": 0.965,
+          "powerClip": 0.62
+        }
       },
       "points": [
         [0.9995, 2.3336],
@@ -152,7 +179,16 @@
         "coreName": "Oryon V3 3.32GHz (NBC标定)",
         "thirdParty": true,
         "source": "Notebookcheck Lab (2026.12) + Qualcomm Official",
-        "url": "https://www.notebookcheck.net/Qualcomm-Snapdragon-8-Gen-5-Processor-Benchmarks-and-Specs.1152086.0.html"
+        "url": "https://www.notebookcheck.net/Qualcomm-Snapdragon-8-Gen-5-Processor-Benchmarks-and-Specs.1152086.0.html",
+        "estimated": true,
+        "calibration": {
+          "donor": "骁龙 8 Elite Gen5",
+          "donorCurveId": 16153,
+          "donorTest": "FP",
+          "powerScale": 0.96,
+          "scoreScale": 0.965,
+          "powerClip": 0.82
+        }
       },
       "points": [
         [0.3072, 0.5554],
@@ -196,7 +232,16 @@
         "coreName": "",
         "thirdParty": true,
         "source": "Notebookcheck Lab (2026.12) + Qualcomm Official",
-        "url": "https://www.notebookcheck.net/Qualcomm-Snapdragon-8-Gen-5-Processor-Benchmarks-and-Specs.1152086.0.html"
+        "url": "https://www.notebookcheck.net/Qualcomm-Snapdragon-8-Gen-5-Processor-Benchmarks-and-Specs.1152086.0.html",
+        "estimated": true,
+        "calibration": {
+          "donor": "骁龙 8 Gen5",
+          "donorCurveId": 15661,
+          "donorTest": "GB6",
+          "powerScale": 0.98,
+          "scoreScale": 0.935,
+          "powerClip": 1.0
+        }
       },
       "points": [
         [1.2348, 1667.1689],

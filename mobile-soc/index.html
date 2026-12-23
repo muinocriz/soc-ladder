@@ -148,11 +148,11 @@
       </div>
     </div>
 
-    <h3>海外权威第三方数据如何科学对齐？</h3>
+    <h3>原始实测与第三方参考标定估算</h3>
     <ul>
-      <li><b>为什么缺 SPEC CPU 2026？</b> SPEC CPU 2026 于 2026 年 5 月发布，需源码交叉编译、底层终端环境与假电池功率仪扫频，目前全球仅极客湾（<code>socpk.com</code>）公布了 20 颗芯片的实测曲线；海外专业评测机构（<b>Notebookcheck</b>、<b>GSMArena</b>、<b>Primate Labs Geekbench</b>、<b>UL 3DMark</b>）统一采用零售机 <code>Geekbench 6.7 / 7.0</code>（单核与多核）及 <code>3DMark Steel Nomad Light</code>。</li>
-      <li><b>同实验室同架构双锚点标定</b>：回测本库既有 18 颗全数据芯片在 Notebookcheck 的 Geekbench 6.7/7.0 单核比值与极客湾 SPEC26 单核比值，跨芯片相对误差大多在 <b>±1%～3%</b> 以内；在 3DMark Steel Nomad Light 上更是接近 1:1（如骁龙 8 Gen2 为 1098 vs 1107.5，骁龙 8 Gen5 为 2088 vs 2078.9）。因此，对近两年 12 颗缺项芯片（几乎全为本库已有全数据芯片的<b>同代同架构衍生版</b>，如 <code>A19/A19 Pro</code>、<code>A18/A18 Pro</code>、<code>8 Gen5/8 Elite Gen5</code>、<code>天玑 9400/9400+</code>、<code>Exynos 2600/Lumex C1</code>、<code>8s Gen4/8 Gen3</code>），采用 Notebookcheck 多机实测中位数与同架构母本 VF 曲线联合标定。</li>
-      <li><b>严格隔离与一键可逆</b>：第三方标定数据独立存放于 <code>data/supplement/</code> 与 <code>data/bundle/supplement.json</code> 并打上紫色 <span class="tag t-supp">第三方补齐</span> 标签，不混入原始 <code>data/raw/</code> 实测数据与 JSON 导出；且全量程锚点与基准（骁龙 8 Gen2）均只使用原始实测曲线，开启或关闭第三方补齐<b>不会改变原有 18 颗完整芯片的哪怕 0.01 分</b>。</li>
+      <li><b>默认仅原始实测来源</b>：仅使用极客湾实测曲线；缺少测试维度时不以估算补齐，缺项芯片仅供参考、不计正式名次。积分、跨核桥接和综合指数本身仍是计算结果。</li>
+      <li><b>扩展榜（含估算）</b>：Notebookcheck、Geekbench、UL 3DMark 等外部跑分仅为参考锚点。对缺项测试采用已有母本曲线进行性能、功耗缩放及必要截断。生成的坐标不是目标芯片该测试的逐点功耗实测；具体母本、系数与截断规则见溯源表，尚未获得独立功耗曲线验证，不能声称拟合误差为 ±1%–3%。</li>
+      <li><b>严格隔离</b>：估算曲线存放于 <code>data/supplement/</code> 与 <code>data/bundle/supplement.json</code>，标为 <span class="tag t-supp">含估算</span>，不混入原始曲线 JSON。全量程锚点与基准（骁龙 8 Gen2）仍只使用原始曲线。不同权重和散热设置的 16 态名次区间是场景敏感性，不是估算误差置信区间。</li>
     </ul>
   </section>
 
@@ -163,7 +163,7 @@
     <a href="https://socpk.com/chart/mobile-soc-efficiency-snl" target="_blank" rel="noopener">极客湾 3DMark SNL</a>　
     <a href="https://www.notebookcheck.net/Mobile-Processors-Benchmark-List.2436.0.html" target="_blank" rel="noopener">Notebookcheck Mobile SoC Database</a>　
     <a href="https://browser.geekbench.com/android-benchmarks" target="_blank" rel="noopener">Geekbench Browser</a>
-    <p>导出的“原始曲线 JSON”仅包含极客湾官网原始坐标；第三方补齐数据均在界面及 CSV 中单独标注来源实验室与标定依据。</p>
+    <p>导出的“原始曲线 JSON”仅包含极客湾官网原始坐标；估算数据在界面及 CSV 中标注参考来源和实际生成参数。</p>
   </footer>
 
   <dialog id="pop">

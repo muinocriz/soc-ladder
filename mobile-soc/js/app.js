@@ -44,7 +44,7 @@ function initApp({ rawCurves, supplement }) {
   const engine = createEngine(rawCurves, supplement);
 
   const state = {
-    useSupp: true,
+    useSupp: false,
     preset: 0,
     w: [...PRESETS[0][1]],
     thermal: 0,
@@ -95,13 +95,13 @@ function initApp({ rawCurves, supplement }) {
   function syncControls() {
     $('counts').textContent =
       `${engine.names.length} 个芯片版本 · 极客湾 ${rawCurves.length} 条实测曲线` +
-      (state.useSupp ? ` + 海外实验室 ${supplement.curves.length} 条标定补齐曲线` : '（严格原始模式）');
+      (state.useSupp ? ` + ${supplement.curves.length} 条模型估算曲线（第三方跑分参考）` : '（仅原始实测来源；缺项不补齐）');
 
     $('srcmode').innerHTML = [
-      ['启用第三方实测补齐（30 颗完整入榜）', true],
-      ['仅极客湾原始曲线（18 颗）', false],
+      ['仅极客湾原始实测（默认）', false],
+      ['第三方实测锚点标定（含估算）', true],
     ]
-      .map(([lbl, val]) => `<button class="${state.useSupp === val ? 'on' : ''}" data-supp="${val}">${lbl}</button>`)
+      .map(([lbl, val]) => `<button class="${state.useSupp === val ? 'on' : ''}" aria-pressed="${state.useSupp === val}" data-supp="${val}">${lbl}</button>`)
       .join('');
     $('srcmode').querySelectorAll('button').forEach((btn) => {
       btn.onclick = () => {
@@ -176,9 +176,9 @@ function initApp({ rawCurves, supplement }) {
     const t = [];
     const ps = r.sub.flatMap((d, i) => (state.w[i] > 0 ? d.parts : []));
     if (r.n === REF_CHIP) t.push('<span class="tag t-ref">基准</span>');
-    if (r.hasSupp) {
+    if (r.sub.some((d) => d.hasSupp)) {
       t.push(
-        `<span class="tag t-supp" title="${supplement.meta[r.n]?.source || '第三方权威实验室补齐'}">第三方补齐</span>`
+        `<span class="tag t-supp" title="以第三方跑分为参考的母本曲线推算，非目标芯片直接实测">含估算</span>`
       );
     }
     if (ps.some((p) => !p.thirdParty && p.e.bridged)) {
@@ -250,7 +250,7 @@ function initApp({ rawCurves, supplement }) {
           .map((d, i) => {
             const b = d.bands.map((x) => (x ? Math.round(x) : '—')).join('/');
             const star = d.hasSupp
-              ? '<span style="color:#d2b4ff;font-size:11px" title="含海外实验室实测补齐">*</span>'
+              ? '<span style="color:#d2b4ff;font-size:11px" title="含第三方锚点标定估算">*</span>'
               : '';
             return `<span><span class=sub style="color:${state.w[i] > 0 ? '#f4f6fa' : '#5d6773'}">${fmt(d.s)}${star}</span><span class=tri>${b}</span><i class=bar><em style="width:${d.s ? (100 * d.s) / mx[i] : 0}%;background:${d.hasSupp ? '#c39bff' : DIMS[i].color}"></em></i></span>`;
           })
@@ -263,16 +263,16 @@ function initApp({ rawCurves, supplement }) {
     const pr = partial.filter(keep);
     const suppCnt = rows.filter((r) => r.hasSupp).length;
     $('summary').innerHTML =
-      `<b>${rows.length}</b> 颗三项齐全、正式排名` +
+      `<b>${rows.length}</b> 颗具备所选评分维度、${state.useSupp ? '扩展排名（含估算）' : '原始实测来源排名'}` +
       (suppCnt
-        ? `（含极客湾全实测 <b>${rows.length - suppCnt}</b> 颗 + 海外实验室补齐 <b style="color:#d2b4ff">${suppCnt}</b> 颗，带 <code>*</code> 维为第三方补齐）`
+        ? `（仅原始实测来源 <b>${rows.length - suppCnt}</b> 颗 + 含估算参与评分 <b style="color:#d2b4ff">${suppCnt}</b> 颗，带 <code>*</code> 维含估算）`
         : '') +
-      `　·　${partial.length} 颗老芯片缺项列于下方`;
+      `　·　${partial.length} 颗缺项芯片列于下方`;
 
     $('list').innerHTML =
       fr.map((r) => line(r, `f${rows.indexOf(r)}`)).join('') +
         (pr.length
-          ? '<div class=gap>以下芯片（主要为 2021–2023 老型号）缺少部分维度 · 按全量程锚点归一化估算，不计名次</div>' +
+          ? '<div class=gap>以下芯片缺少部分维度 · 按全量程锚点归一化估算，不计名次</div>' +
             pr.map((r) => line(r, `p${partial.indexOf(r)}`)).join('')
           : '') || '<p>没有符合条件的结果</p>';
 
@@ -354,7 +354,7 @@ function initApp({ rawCurves, supplement }) {
         const cy = Y(gy(r));
         const c = BRAND_COLORS[r.brand] || '#aaa';
         const key = r.rank ? `f${rows.indexOf(r)}` : `p${partial.indexOf(r)}`;
-        g += `<g class=pt data-key="${key}"><title>${r.n}${r.hasSupp ? ' [含第三方补齐]' : ''}　${isReg ? `甜点 ${fmt(gx(r))} · 冲刺 ${fmt(gy(r))}` : `CPU ${fmt(gx(r))} · GPU ${fmt(gy(r))}`}</title><circle cx=${cx} cy=${cy} r=5.8 fill="${r.full ? c : '#10141b'}" stroke="${r.hasSupp ? '#c39bff' : c}" stroke-width=${r.hasSupp ? 2.4 : 2} />`;
+        g += `<g class=pt data-key="${key}"><title>${r.n}${r.sub.some((d) => d.hasSupp) ? ' [含模型估算]' : ''}　${isReg ? `甜点 ${fmt(gx(r))} · 冲刺 ${fmt(gy(r))}` : `CPU ${fmt(gx(r))} · GPU ${fmt(gy(r))}`}</title><circle cx=${cx} cy=${cy} r=5.8 fill="${r.full ? c : '#10141b'}" stroke="${r.sub.some((d) => d.hasSupp) ? '#c39bff' : c}" stroke-width=${r.sub.some((d) => d.hasSupp) ? 2.4 : 2} />`;
         const lbl = shortName(r.n);
         const tw = lbl.length * 6.6 + 6;
         const cands = [
@@ -379,7 +379,7 @@ function initApp({ rawCurves, supplement }) {
     const legend =
       Object.entries(BRAND_COLORS)
         .map(([b, c]) => `<span style="color:${c};margin-right:12px;font-size:12px">● ${b}</span>`)
-        .join('') + '<span style="color:#d2b4ff;font-size:12px">◯ 紫边 = 含第三方补齐</span>';
+        .join('') + '<span style="color:#d2b4ff;font-size:12px">◯ 紫边 = 含模型估算</span>';
     $('plot').innerHTML = `<svg viewBox="0 0 ${W} ${H}">${g}</svg><div>${legend}</div>`;
     $('plot').querySelectorAll('.pt[data-key]').forEach((el) => {
       el.onclick = () => showDetail(el.dataset.key);
@@ -388,12 +388,12 @@ function initApp({ rawCurves, supplement }) {
 
   function drawProvenance() {
     const entries = Object.entries(supplement.meta);
-    let h =
-      '<div class=prov-wrap><table class=prov><tr><th style="min-width:115px">芯片 / 发布</th><th style="min-width:95px">补齐后总指数</th><th style="min-width:120px">补齐的缺失项</th><th>海外权威机构实测成绩与测试机型</th><th>标定方法与直达来源</th></tr>';
+    let h = (state.useSupp ? '<p class=muted>扩展榜含模型估算；名次并非独立实测验证。</p>' : '<p class=muted>当前为仅实测模式，不计算补齐后的指数或名次。下表仅展示估算来源。</p>') +
+      '<div class=prov-wrap><table class=prov><tr><th style="min-width:115px">芯片 / 发布</th><th style="min-width:95px">当前估算模式综合指数</th><th style="min-width:120px">补齐的缺失项</th><th>外部跑分参考与测试机型</th><th>实际生成参数与参考来源</th></tr>';
     entries.forEach(([n, m]) => {
-      const r = all.find((x) => x.n === n);
+      const r = state.useSupp ? all.find((x) => x.n === n) : null;
       const key = r ? (r.rank ? `f${rows.indexOf(r)}` : `p${partial.indexOf(r)}`) : '';
-      h += `<tr><td><a href="javascript:void(0)" data-key="${key}"><b>${n}</b></a><br><small>${m.year}</small></td><td><b>${r ? fmt(r.score) : '—'}</b>${r?.rank ? `<br><small>第 ${r.rank} 名</small>` : ''}</td><td><span class="tag t-supp" style="margin:0">${m.missing}</span><br><small>${m.devices}</small></td><td>${m.evidence}</td><td>${m.method}<br><a href="${m.url}" target=_blank rel=noopener>↗ ${m.source}</a></td></tr>`;
+      h += `<tr><td>${key ? `<a href="javascript:void(0)" data-key="${key}"><b>${n}</b></a>` : `<b>${n}</b>`}<br><small>${m.year}</small></td><td><b>${r ? fmt(r.score) : '—'}</b>${r?.rank ? `<br><small>第 ${r.rank} 名</small>` : ''}</td><td><span class="tag t-supp" style="margin:0">${m.missing}</span><br><small>${m.devices}</small></td><td>${m.evidence}</td><td>${m.method}<br><a href="${m.url}" target=_blank rel=noopener>↗ ${m.source}</a></td></tr>`;
     });
     h += '</table></div>';
     $('plot').innerHTML = h;
@@ -484,7 +484,7 @@ function initApp({ rawCurves, supplement }) {
     }
     Bc.forEach((c) => {
       const path = 'M' + c.pts.map((p) => `${X(p[0]).toFixed(1)} ${Y(p[1]).toFixed(1)}`).join('L');
-      g += `<path d="${path}" fill=none stroke="#7d8797" stroke-width=1.6 stroke-dasharray="5 4" opacity=.82><title>${cmp} ${c.meta.coreName || ''}</title></path>`;
+      g += `<path d="${path}" fill=none stroke="#7d8797" stroke-width=1.6 stroke-dasharray="5 4" opacity=.82><title>${cmp} ${c.meta.coreName || ''}${c.meta?.thirdParty ? '（模型估算）' : '（原始实测来源）'}</title></path>`;
     });
     const palette = [e.thirdParty ? '#c39bff' : d.color, '#7ce0ff', '#ff9ec4', '#a8ffb2'];
     A.forEach((c, ci) => {
@@ -529,14 +529,14 @@ function initApp({ rawCurves, supplement }) {
     const pn = norm3(state.pi);
     const sm = supplement.meta[r.n];
 
-    let h = `<h2>${r.n}　<b>${fmt(r.score)}</b>${r.hasSupp ? ' <span class="tag t-supp">含海外实测补齐</span>' : ''}</h2><p class=muted>${r.brand} · ${
+    let h = `<h2>${r.n}　<b>${fmt(r.score)}</b>${r.sub.some((d) => d.hasSupp) ? ' <span class="tag t-supp">含模型估算</span>' : ''}</h2><p class=muted>${r.brand} · ${
       r.rank
-        ? `第 ${r.rank} 名（共 ${rows.length} 颗完整芯片） · 16 套场景×散热组合下稳健名次 <b>${rb[0]}–${rb[1]}</b>`
+        ? `第 ${r.rank} 名（共 ${rows.length} 颗完整芯片） · 16 套权重/散热情景名次（非估算误差区间） <b>${rb[0]}–${rb[1]}</b>`
         : `数据有缺项，覆盖 ${Math.round(r.cov * 100)}% 权重，仅供参考`
     }</p>`;
 
     if (state.useSupp && sm) {
-      h += `<div class=supp-box><b>第三方权威实测补齐溯源（${sm.missing}）</b> · 代表机型：${sm.devices}<br>${sm.evidence}<br><span style="color:#b8b0d0">标定方法：${sm.method}</span><br>数据来源：<a href="${sm.url}" target=_blank rel=noopener>↗ ${sm.source}（点击查看原始库）</a></div>`;
+      h += `<div class=supp-box><b>第三方跑分参考与模型估算溯源（${sm.missing}）</b> · 代表机型：${sm.devices}<br>${sm.evidence}<br><span style="color:#b8b0d0">实际生成参数：${sm.method}</span><br>数据来源：<a href="${sm.url}" target=_blank rel=noopener>↗ ${sm.source}（点击查看原始库）</a></div>`;
     }
 
     h +=
@@ -554,7 +554,7 @@ function initApp({ rawCurves, supplement }) {
               : over
                 ? `<br>起点 <b>&lt;${over.pmin.toFixed(2)}W</b> 即超越 8G2 中频性能（省电 &gt;${Math.round((1 - over.pmin / over.refIsoP) * 100)}%）`
                 : '';
-          return `<div class=card><small style="color:${d.hasSupp ? '#d2b4ff' : DIMS[i].color}">${DIMS[i].label} · 权重 ${Math.round(wn[i] * 100)}%${d.hasSupp ? ' · 第三方补齐' : ''}</small><strong>${fmt(d.s)}</strong><small>${DIMS[i].desc}${isoLine}</small><div class=band3><div><span>低频 (${Math.round(pn[0] * 100)}%)</span><b>${fmt(d.bands[0])}</b></div><div><span>中频 (${Math.round(pn[1] * 100)}%)</span><b>${fmt(d.bands[1])}</b></div><div><span>高频 (${Math.round(pn[2] * 100)}%)</span><b>${fmt(d.bands[2])}</b></div></div></div>`;
+          return `<div class=card><small style="color:${d.hasSupp ? '#d2b4ff' : DIMS[i].color}">${DIMS[i].label} · 权重 ${Math.round(wn[i] * 100)}%${d.hasSupp ? ' · 模型估算' : ''}</small><strong>${fmt(d.s)}</strong><small>${DIMS[i].desc}${isoLine}</small><div class=band3><div><span>低频 (${Math.round(pn[0] * 100)}%)</span><b>${fmt(d.bands[0])}</b></div><div><span>中频 (${Math.round(pn[1] * 100)}%)</span><b>${fmt(d.bands[1])}</b></div><div><span>高频 (${Math.round(pn[2] * 100)}%)</span><b>${fmt(d.bands[2])}</b></div></div></div>`;
         })
         .join('') +
       '</div>';
@@ -565,7 +565,7 @@ function initApp({ rawCurves, supplement }) {
         .flatMap((d, i) =>
           d.parts.map(
             (p) =>
-              `<tr><td>${DIMS[i].label} · ${p.t}</td><td>${p.thirdParty ? '<span class="tag t-supp" style="margin:0">第三方标定</span>' : '<span class="tag t-ref" style="margin:0">极客湾实测</span>'}</td><td>${fmt(p.bs[0])}</td><td>${fmt(p.bs[1])}</td><td>${fmt(p.bs[2])}</td><td>${fmt(p.vCap, p.smax > 100 ? 0 : 2)} / ${fmt(p.smax, p.smax > 100 ? 0 : 2)} <small>(${p.pmax.toFixed(1)}W)</small></td><td>${p.e.psweet.toFixed(2)}W</td><td>${p.e.pwall ? `${p.e.pwall.toFixed(2)}W` : '—'}</td><td>${p.e.kend ? `${p.e.kend.toFixed(1)}×` : '—'}</td></tr>`
+              `<tr><td>${DIMS[i].label} · ${p.t}</td><td>${p.thirdParty ? '<span class="tag t-supp" style="margin:0">模型估算</span>' : '<span class="tag t-ref" style="margin:0">极客湾实测</span>'}</td><td>${fmt(p.bs[0])}</td><td>${fmt(p.bs[1])}</td><td>${fmt(p.bs[2])}</td><td>${fmt(p.vCap, p.smax > 100 ? 0 : 2)} / ${fmt(p.smax, p.smax > 100 ? 0 : 2)} <small>(${p.pmax.toFixed(1)}W)</small></td><td>${p.e.psweet.toFixed(2)}W</td><td>${p.e.pwall ? `${p.e.pwall.toFixed(2)}W` : '—'}</td><td>${p.e.kend ? `${p.e.kend.toFixed(1)}×` : '—'}</td></tr>`
           )
         )
         .join('') +
@@ -574,13 +574,13 @@ function initApp({ rawCurves, supplement }) {
     h += `<div class=flex style="margin-top:10px"><small>叠加对比芯片</small><select id=cmpSel>${[
       '<option value="">（不叠加）</option>',
       ...engine.names.filter((n) => n !== r.n).map((n) => `<option${n === cmp ? ' selected' : ''}>${n}</option>`),
-    ].join('')}</select><small>紫色长虚线 = 第三方标定包络 · 彩色实线 = 极客湾实测 · 灰色短虚线 = 对比芯片</small></div>`;
+    ].join('')}</select><small>紫色长虚线 = 模型估算包络 · 彩色实线 = 极客湾实测 · 灰色短虚线 = 对比芯片</small></div>`;
 
     DIMS.forEach((d, i) =>
       testsOf(i).forEach((t) => {
         const c = chart(t, r, cmp, i);
         if (c) {
-          h += `<h3 style="color:${d.color}">${d.label} · ${t}${engine.getEnv(r.n, t, state.useSupp)?.thirdParty ? ' <span class="tag t-supp">Notebookcheck 同架构标定</span>' : ''}</h3>${c}`;
+          h += `<h3 style="color:${d.color}">${d.label} · ${t}${engine.getEnv(r.n, t, state.useSupp)?.thirdParty ? ' <span class="tag t-supp">母本曲线标定估算</span>' : ''}</h3>${c}`;
         }
       })
     );
@@ -598,23 +598,27 @@ function initApp({ rawCurves, supplement }) {
     const sc = state.preset < 0 ? '自定义' : PRESETS[state.preset][0];
     const th = state.thermal < 0 ? '自定义' : THERMALS[state.thermal][0];
     download(
-      `SOC-DVFS指数-${sc}-${th}.csv`,
-      '\ufeff名次,芯片,厂商,综合指数,数据来源,补齐机构与链接,单核,单核低频,单核中频,单核高频,多核,多核低频,多核中频,多核高频,GPU,GPU低频,GPU中频,GPU高频,权重覆盖,16态稳健名次\n' +
+      `SOC-DVFS指数-${state.useSupp ? '含估算' : '仅实测来源'}-${sc}-${th}.csv`,
+      '\ufeff名次,芯片,厂商,综合指数,数据来源,参考机构与链接,估算生成参数,单核,单核低频,单核中频,单核高频,多核,多核低频,多核中频,多核高频,GPU,GPU低频,GPU中频,GPU高频,权重覆盖,16态稳健名次\n' +
         [...rows, ...partial]
           .map((r) => {
             const R = rb.get(r.n);
-            const sm = r.hasSupp ? supplement.meta[r.n] : null;
+            const sm = r.sub.some((d) => d.hasSupp) ? supplement.meta[r.n] : null;
             return [
               r.rank || '',
               r.n,
               r.brand,
               fmt(r.score),
-              r.hasSupp ? '极客湾+海外第三方补齐' : '极客湾原始实测',
+              sm ? '极客湾实测来源+模型估算（非直接实测）' : '仅极客湾原始实测来源',
               sm ? `${sm.source} ${sm.url}` : '',
+              sm ? sm.method : '',
               ...r.sub.flatMap((d) => [fmt(d.s), ...d.bands.map((b) => fmt(b))]),
               `${Math.round(r.cov * 100)}%`,
               r.rank ? `${R[0]}-${R[1]}` : '',
-            ].join(',');
+            ].map((value) => {
+              const cell = String(value);
+              return /[",\r\n]/.test(cell) ? '"' + cell.replaceAll('"', '""') + '"' : cell;
+            }).join(',');
           })
           .join('\n')
     );

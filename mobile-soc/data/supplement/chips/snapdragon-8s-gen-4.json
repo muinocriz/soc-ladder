@@ -8,7 +8,7 @@
     "source": "Notebookcheck Lab (2026.12, n=6 零售机均值) + UL 3DMark",
     "url": "https://www.notebookcheck.net/Qualcomm-Snapdragon-8s-Gen-4-SM8735-Processor-Benchmarks-and-Specs.1063497.0.html",
     "evidence": "Notebookcheck 多机实测：GB6.7 单核中位 2132 (均值 2082)、GB7.0 多核中位 6325 (单核 1846)；Adreno 825 的 3DMark Steel Nomad Light 实测中位 1816 (均值 1824, n=6)。",
-    "method": "CPU 与骁龙 8 Gen3 同为 TSMC 4nm Cortex-X4 (3.21GHz vs 3.30GHz) + A720，按 Notebookcheck 同实验室比值 (97.0%) 标定；Adreno 825 GPU 按 Notebookcheck 实测 SNL 1824 分（介于 8 Gen3 Adreno 750 1633 与 8 Gen5 Adreno 829 2088 之间）标定。"
+    "method": "模型估算，非目标芯片该负载逐点功耗实测。下列系数为生成模型假设，非独立测得的功耗比；截断不足两点时以缩放后的首尾点构造估算端点；外部跑分仅作为参考锚点，尚无独立曲线误差验证。INT/large、INT/medium ← 骁龙 8 Gen3 INT：功耗 ×0.930；性能 ×0.970；母本功耗上限比例 1.000。FP/large、FP/medium ← 骁龙 8 Gen3 FP：功耗 ×0.930；性能 ×0.970；母本功耗上限比例 1.000。GB7/整芯片 ← 骁龙 8s Gen4 GB6：功耗 ×1.000；性能 ×0.915；母本功耗上限比例 1.000。SNL/整芯片 ← 骁龙 8 Gen5 SNL：功耗 ×0.890；性能 ×0.878；母本功耗上限比例 1.000。"
   },
   "curves": [
     {
@@ -20,7 +20,16 @@
         "coreName": "Cortex-X4 3.21GHz (NBC标定)",
         "thirdParty": true,
         "source": "Notebookcheck Lab (2026.12, n=6 零售机均值) + UL 3DMark",
-        "url": "https://www.notebookcheck.net/Qualcomm-Snapdragon-8s-Gen-4-SM8735-Processor-Benchmarks-and-Specs.1063497.0.html"
+        "url": "https://www.notebookcheck.net/Qualcomm-Snapdragon-8s-Gen-4-SM8735-Processor-Benchmarks-and-Specs.1063497.0.html",
+        "estimated": true,
+        "calibration": {
+          "donor": "骁龙 8 Gen3",
+          "donorCurveId": 16158,
+          "donorTest": "INT",
+          "powerScale": 0.93,
+          "scoreScale": 0.97,
+          "powerClip": 1.0
+        }
       },
       "points": [
         [0.6696, 1.4402],
@@ -64,7 +73,16 @@
         "coreName": "Cortex-A720 3.0GHz (NBC标定)",
         "thirdParty": true,
         "source": "Notebookcheck Lab (2026.12, n=6 零售机均值) + UL 3DMark",
-        "url": "https://www.notebookcheck.net/Qualcomm-Snapdragon-8s-Gen-4-SM8735-Processor-Benchmarks-and-Specs.1063497.0.html"
+        "url": "https://www.notebookcheck.net/Qualcomm-Snapdragon-8s-Gen-4-SM8735-Processor-Benchmarks-and-Specs.1063497.0.html",
+        "estimated": true,
+        "calibration": {
+          "donor": "骁龙 8 Gen3",
+          "donorCurveId": 16160,
+          "donorTest": "INT",
+          "powerScale": 0.93,
+          "scoreScale": 0.97,
+          "powerClip": 1.0
+        }
       },
       "points": [
         [0.2418, 0.5082],
@@ -108,7 +126,16 @@
         "coreName": "Cortex-X4 3.21GHz (NBC标定)",
         "thirdParty": true,
         "source": "Notebookcheck Lab (2026.12, n=6 零售机均值) + UL 3DMark",
-        "url": "https://www.notebookcheck.net/Qualcomm-Snapdragon-8s-Gen-4-SM8735-Processor-Benchmarks-and-Specs.1063497.0.html"
+        "url": "https://www.notebookcheck.net/Qualcomm-Snapdragon-8s-Gen-4-SM8735-Processor-Benchmarks-and-Specs.1063497.0.html",
+        "estimated": true,
+        "calibration": {
+          "donor": "骁龙 8 Gen3",
+          "donorCurveId": 16159,
+          "donorTest": "FP",
+          "powerScale": 0.93,
+          "scoreScale": 0.97,
+          "powerClip": 1.0
+        }
       },
       "points": [
         [0.9021, 1.949],
@@ -152,7 +179,16 @@
         "coreName": "Cortex-A720 3.0GHz (NBC标定)",
         "thirdParty": true,
         "source": "Notebookcheck Lab (2026.12, n=6 零售机均值) + UL 3DMark",
-        "url": "https://www.notebookcheck.net/Qualcomm-Snapdragon-8s-Gen-4-SM8735-Processor-Benchmarks-and-Specs.1063497.0.html"
+        "url": "https://www.notebookcheck.net/Qualcomm-Snapdragon-8s-Gen-4-SM8735-Processor-Benchmarks-and-Specs.1063497.0.html",
+        "estimated": true,
+        "calibration": {
+          "donor": "骁龙 8 Gen3",
+          "donorCurveId": 16161,
+          "donorTest": "FP",
+          "powerScale": 0.93,
+          "scoreScale": 0.97,
+          "powerClip": 1.0
+        }
       },
       "points": [
         [0.3348, 0.6735],
@@ -196,7 +232,16 @@
         "coreName": "",
         "thirdParty": true,
         "source": "Notebookcheck Lab (2026.12, n=6 零售机均值) + UL 3DMark",
-        "url": "https://www.notebookcheck.net/Qualcomm-Snapdragon-8s-Gen-4-SM8735-Processor-Benchmarks-and-Specs.1063497.0.html"
+        "url": "https://www.notebookcheck.net/Qualcomm-Snapdragon-8s-Gen-4-SM8735-Processor-Benchmarks-and-Specs.1063497.0.html",
+        "estimated": true,
+        "calibration": {
+          "donor": "骁龙 8s Gen4",
+          "donorCurveId": 15662,
+          "donorTest": "GB6",
+          "powerScale": 1.0,
+          "scoreScale": 0.915,
+          "powerClip": 1.0
+        }
       },
       "points": [
         [2.12, 2953.717],
@@ -240,7 +285,16 @@
         "coreName": "",
         "thirdParty": true,
         "source": "Notebookcheck Lab (2026.12, n=6 零售机均值) + UL 3DMark",
-        "url": "https://www.notebookcheck.net/Qualcomm-Snapdragon-8s-Gen-4-SM8735-Processor-Benchmarks-and-Specs.1063497.0.html"
+        "url": "https://www.notebookcheck.net/Qualcomm-Snapdragon-8s-Gen-4-SM8735-Processor-Benchmarks-and-Specs.1063497.0.html",
+        "estimated": true,
+        "calibration": {
+          "donor": "骁龙 8 Gen5",
+          "donorCurveId": 15720,
+          "donorTest": "SNL",
+          "powerScale": 0.89,
+          "scoreScale": 0.878,
+          "powerClip": 1.0
+        }
       },
       "points": [
         [0.9167, 336.285],

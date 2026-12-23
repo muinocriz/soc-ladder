@@ -51,7 +51,7 @@ When adding a new hardware category (e.g., `desktop-cpu/`, `desktop-gpu/`, `tabl
    - `mobile-soc/data/supplement/chips/*.json` MUST only fill tests missing from that chip's `raw/chips/<slug>.json`, and every curve MUST set `meta.thirdParty = true`.
 2. **Mandatory Provenance**:
    - Every file in `mobile-soc/data/supplement/chips/*.json` MUST contain all 7 `provenance` keys (`year`, `devices`, `missing`, `source`, `url`, `evidence`, `method`) with a real `https://` source URL.
-   - Never fabricate benchmark results or unverified URLs.
+   - Never fabricate benchmark results or unverified URLs. All generated curves are explicitly estimated, not direct target-chip measurements. Store donor curve IDs and actual coefficients in each curve, derive the displayed method from those coefficients, and validate reconstruction. Default to raw-only mode; never represent scenario ranks as estimation-error intervals.
 3. **Zero-Drift Anchor Guarantee**:
    - `ANCHOR_NAMES` and `REF_CHIP` (`骁龙 8 Gen2`) in `mobile-soc/js/engine.js` MUST always evaluate strictly on raw curves (`useSupp = false`), guaranteeing **0.00 score drift** on all 18 original full-data Geekerwan chips when toggling third-party data ON vs. OFF.
 4. **No Cross-Generation SPEC Mixing**:
@@ -66,6 +66,8 @@ Run from the repository root:
 
 ```bash
 # 1. Rebuild & validate Mobile SoC data bundles and schemas
+python3 mobile-soc/scripts/build_bundle.py
+python3 mobile-soc/scripts/make_supplement.py
 python3 mobile-soc/scripts/build_bundle.py
 python3 mobile-soc/scripts/validate.py
 

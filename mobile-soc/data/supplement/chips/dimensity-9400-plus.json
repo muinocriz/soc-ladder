@@ -8,7 +8,7 @@
     "source": "Notebookcheck Lab (2026.12) + MediaTek Official",
     "url": "https://www.notebookcheck.net/Mediatek-Dimensity-9400-Processor-Benchmarks-and-Specs.1015980.0.html",
     "evidence": "本库已有完整 GB6/GB7/SNL 曲线；Notebookcheck 实测 GB6.7 单核中位 2652 (均值 2657)；为天玑 9400 同款 N3E 芯片的官方提频版 (X925 3.62→3.73GHz +3.0%，A720 2.0→2.4GHz)。",
-    "method": "直接基于本库天玑 9400 的 360 点 SPEC26 实测曲线，按频率提升幅度将 X925 峰值延伸 +2.8%（功耗 +8.0%）、X4 保持不变、A720 延伸 +10%。"
+    "method": "模型估算，非目标芯片该负载逐点功耗实测。下列系数为生成模型假设，非独立测得的功耗比；截断不足两点时以缩放后的首尾点构造估算端点；外部跑分仅作为参考锚点，尚无独立曲线误差验证。INT/super ← 天玑 9400 INT：功耗 ×1.000；性能 ×1.022；母本功耗上限比例 1.000。INT/large ← 天玑 9400 INT：功耗 ×1.000；性能 ×1.000；母本功耗上限比例 1.000。INT/medium ← 天玑 9400 INT：功耗 ×1.000；性能 ×1.030；母本功耗上限比例 1.000。FP/super ← 天玑 9400 FP：功耗 ×1.000；性能 ×1.022；母本功耗上限比例 1.000。FP/large ← 天玑 9400 FP：功耗 ×1.000；性能 ×1.000；母本功耗上限比例 1.000。FP/medium ← 天玑 9400 FP：功耗 ×1.000；性能 ×1.030；母本功耗上限比例 1.000。"
   },
   "curves": [
     {
@@ -20,7 +20,16 @@
         "coreName": "Cortex-X925 3.73GHz (第三方标定)",
         "thirdParty": true,
         "source": "Notebookcheck Lab (2026.12) + MediaTek Official",
-        "url": "https://www.notebookcheck.net/Mediatek-Dimensity-9400-Processor-Benchmarks-and-Specs.1015980.0.html"
+        "url": "https://www.notebookcheck.net/Mediatek-Dimensity-9400-Processor-Benchmarks-and-Specs.1015980.0.html",
+        "estimated": true,
+        "calibration": {
+          "donor": "天玑 9400",
+          "donorCurveId": 16184,
+          "donorTest": "INT",
+          "powerScale": 1.0,
+          "scoreScale": 1.022,
+          "powerClip": 1.0
+        }
       },
       "points": [
         [0.72, 1.6377],
@@ -64,7 +73,16 @@
         "coreName": "Cortex-X4",
         "thirdParty": true,
         "source": "Notebookcheck Lab (2026.12) + MediaTek Official",
-        "url": "https://www.notebookcheck.net/Mediatek-Dimensity-9400-Processor-Benchmarks-and-Specs.1015980.0.html"
+        "url": "https://www.notebookcheck.net/Mediatek-Dimensity-9400-Processor-Benchmarks-and-Specs.1015980.0.html",
+        "estimated": true,
+        "calibration": {
+          "donor": "天玑 9400",
+          "donorCurveId": 16186,
+          "donorTest": "INT",
+          "powerScale": 1.0,
+          "scoreScale": 1.0,
+          "powerClip": 1.0
+        }
       },
       "points": [
         [0.62, 1.4482],
@@ -108,7 +126,16 @@
         "coreName": "Cortex-A720 2.4GHz (第三方标定)",
         "thirdParty": true,
         "source": "Notebookcheck Lab (2026.12) + MediaTek Official",
-        "url": "https://www.notebookcheck.net/Mediatek-Dimensity-9400-Processor-Benchmarks-and-Specs.1015980.0.html"
+        "url": "https://www.notebookcheck.net/Mediatek-Dimensity-9400-Processor-Benchmarks-and-Specs.1015980.0.html",
+        "estimated": true,
+        "calibration": {
+          "donor": "天玑 9400",
+          "donorCurveId": 16188,
+          "donorTest": "INT",
+          "powerScale": 1.0,
+          "scoreScale": 1.03,
+          "powerClip": 1.0
+        }
       },
       "points": [
         [0.25, 0.4051],
@@ -152,7 +179,16 @@
         "coreName": "Cortex-X925 3.73GHz (第三方标定)",
         "thirdParty": true,
         "source": "Notebookcheck Lab (2026.12) + MediaTek Official",
-        "url": "https://www.notebookcheck.net/Mediatek-Dimensity-9400-Processor-Benchmarks-and-Specs.1015980.0.html"
+        "url": "https://www.notebookcheck.net/Mediatek-Dimensity-9400-Processor-Benchmarks-and-Specs.1015980.0.html",
+        "estimated": true,
+        "calibration": {
+          "donor": "天玑 9400",
+          "donorCurveId": 16185,
+          "donorTest": "FP",
+          "powerScale": 1.0,
+          "scoreScale": 1.022,
+          "powerClip": 1.0
+        }
       },
       "points": [
         [0.98, 2.4741],
@@ -196,7 +232,16 @@
         "coreName": "Cortex-X4",
         "thirdParty": true,
         "source": "Notebookcheck Lab (2026.12) + MediaTek Official",
-        "url": "https://www.notebookcheck.net/Mediatek-Dimensity-9400-Processor-Benchmarks-and-Specs.1015980.0.html"
+        "url": "https://www.notebookcheck.net/Mediatek-Dimensity-9400-Processor-Benchmarks-and-Specs.1015980.0.html",
+        "estimated": true,
+        "calibration": {
+          "donor": "天玑 9400",
+          "donorCurveId": 16187,
+          "donorTest": "FP",
+          "powerScale": 1.0,
+          "scoreScale": 1.0,
+          "powerClip": 1.0
+        }
       },
       "points": [
         [0.66, 1.5487],
@@ -240,7 +285,16 @@
         "coreName": "Cortex-A720 2.4GHz (第三方标定)",
         "thirdParty": true,
         "source": "Notebookcheck Lab (2026.12) + MediaTek Official",
-        "url": "https://www.notebookcheck.net/Mediatek-Dimensity-9400-Processor-Benchmarks-and-Specs.1015980.0.html"
+        "url": "https://www.notebookcheck.net/Mediatek-Dimensity-9400-Processor-Benchmarks-and-Specs.1015980.0.html",
+        "estimated": true,
+        "calibration": {
+          "donor": "天玑 9400",
+          "donorCurveId": 16189,
+          "donorTest": "FP",
+          "powerScale": 1.0,
+          "scoreScale": 1.03,
+          "powerClip": 1.0
+        }
       },
       "points": [
         [0.3, 0.5307],

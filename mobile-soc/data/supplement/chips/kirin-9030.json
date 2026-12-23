@@ -8,7 +8,7 @@
     "source": "Notebookcheck Lab (Kirin 9030 / T93A 实测, 2026.12)",
     "url": "https://www.notebookcheck.net/HiSilicon-Kirin-9030-Pro-Processor-Benchmarks-and-Specs.1249607.0.html",
     "evidence": "Notebookcheck 记载：与 9 核 14 线程麒麟 9030 Pro 同为 SMIC N+3 泰山 V124 架构、同主频 (1×2.75GHz + 3×2.27GHz + 4×1.72GHz)，仅少 1 颗中核 (8 核 12 线程)。",
-    "method": "单核与同主频麒麟 9030 Pro 一致 (0.98×)；多核按 12T/14T 线程规模 (0.88× 9030 Pro) 并结合同系 T93A / 9030S 实测比值标定。"
+    "method": "模型估算，非目标芯片该负载逐点功耗实测。下列系数为生成模型假设，非独立测得的功耗比；截断不足两点时以缩放后的首尾点构造估算端点；外部跑分仅作为参考锚点，尚无独立曲线误差验证。INT/large、INT/medium、INT/small ← 麒麟 9030 Pro INT：功耗 ×0.990；性能 ×0.980；母本功耗上限比例 1.000。FP/large、FP/medium、FP/small ← 麒麟 9030 Pro FP：功耗 ×0.990；性能 ×0.980；母本功耗上限比例 1.000。GB6/整芯片 ← 麒麟 9030 Pro GB6：功耗 ×0.920；性能 ×0.880；母本功耗上限比例 1.000。GB7/整芯片 ← 麒麟 9030 Pro GB7：功耗 ×0.920；性能 ×0.880；母本功耗上限比例 1.000。"
   },
   "curves": [
     {
@@ -20,7 +20,16 @@
         "coreName": "Unknown",
         "thirdParty": true,
         "source": "Notebookcheck Lab (Kirin 9030 / T93A 实测, 2026.12)",
-        "url": "https://www.notebookcheck.net/HiSilicon-Kirin-9030-Pro-Processor-Benchmarks-and-Specs.1249607.0.html"
+        "url": "https://www.notebookcheck.net/HiSilicon-Kirin-9030-Pro-Processor-Benchmarks-and-Specs.1249607.0.html",
+        "estimated": true,
+        "calibration": {
+          "donor": "麒麟 9030 Pro",
+          "donorCurveId": 16193,
+          "donorTest": "INT",
+          "powerScale": 0.99,
+          "scoreScale": 0.98,
+          "powerClip": 1.0
+        }
       },
       "points": [
         [1.5147, 2.2344],
@@ -36,7 +45,16 @@
         "coreName": "Unknown",
         "thirdParty": true,
         "source": "Notebookcheck Lab (Kirin 9030 / T93A 实测, 2026.12)",
-        "url": "https://www.notebookcheck.net/HiSilicon-Kirin-9030-Pro-Processor-Benchmarks-and-Specs.1249607.0.html"
+        "url": "https://www.notebookcheck.net/HiSilicon-Kirin-9030-Pro-Processor-Benchmarks-and-Specs.1249607.0.html",
+        "estimated": true,
+        "calibration": {
+          "donor": "麒麟 9030 Pro",
+          "donorCurveId": 16198,
+          "donorTest": "INT",
+          "powerScale": 0.99,
+          "scoreScale": 0.98,
+          "powerClip": 1.0
+        }
       },
       "points": [
         [0.9306, 1.7444],
@@ -52,7 +70,16 @@
         "coreName": "Unknown",
         "thirdParty": true,
         "source": "Notebookcheck Lab (Kirin 9030 / T93A 实测, 2026.12)",
-        "url": "https://www.notebookcheck.net/HiSilicon-Kirin-9030-Pro-Processor-Benchmarks-and-Specs.1249607.0.html"
+        "url": "https://www.notebookcheck.net/HiSilicon-Kirin-9030-Pro-Processor-Benchmarks-and-Specs.1249607.0.html",
+        "estimated": true,
+        "calibration": {
+          "donor": "麒麟 9030 Pro",
+          "donorCurveId": 16200,
+          "donorTest": "INT",
+          "powerScale": 0.99,
+          "scoreScale": 0.98,
+          "powerClip": 1.0
+        }
       },
       "points": [
         [0.2772, 0.539],
@@ -68,7 +95,16 @@
         "coreName": "Unknown",
         "thirdParty": true,
         "source": "Notebookcheck Lab (Kirin 9030 / T93A 实测, 2026.12)",
-        "url": "https://www.notebookcheck.net/HiSilicon-Kirin-9030-Pro-Processor-Benchmarks-and-Specs.1249607.0.html"
+        "url": "https://www.notebookcheck.net/HiSilicon-Kirin-9030-Pro-Processor-Benchmarks-and-Specs.1249607.0.html",
+        "estimated": true,
+        "calibration": {
+          "donor": "麒麟 9030 Pro",
+          "donorCurveId": 16197,
+          "donorTest": "FP",
+          "powerScale": 0.99,
+          "scoreScale": 0.98,
+          "powerClip": 1.0
+        }
       },
       "points": [
         [1.9503, 3.2438],
@@ -84,7 +120,16 @@
         "coreName": "Unknown",
         "thirdParty": true,
         "source": "Notebookcheck Lab (Kirin 9030 / T93A 实测, 2026.12)",
-        "url": "https://www.notebookcheck.net/HiSilicon-Kirin-9030-Pro-Processor-Benchmarks-and-Specs.1249607.0.html"
+        "url": "https://www.notebookcheck.net/HiSilicon-Kirin-9030-Pro-Processor-Benchmarks-and-Specs.1249607.0.html",
+        "estimated": true,
+        "calibration": {
+          "donor": "麒麟 9030 Pro",
+          "donorCurveId": 16199,
+          "donorTest": "FP",
+          "powerScale": 0.99,
+          "scoreScale": 0.98,
+          "powerClip": 1.0
+        }
       },
       "points": [
         [1.1088, 2.0874],
@@ -100,7 +145,16 @@
         "coreName": "Unknown",
         "thirdParty": true,
         "source": "Notebookcheck Lab (Kirin 9030 / T93A 实测, 2026.12)",
-        "url": "https://www.notebookcheck.net/HiSilicon-Kirin-9030-Pro-Processor-Benchmarks-and-Specs.1249607.0.html"
+        "url": "https://www.notebookcheck.net/HiSilicon-Kirin-9030-Pro-Processor-Benchmarks-and-Specs.1249607.0.html",
+        "estimated": true,
+        "calibration": {
+          "donor": "麒麟 9030 Pro",
+          "donorCurveId": 16201,
+          "donorTest": "FP",
+          "powerScale": 0.99,
+          "scoreScale": 0.98,
+          "powerClip": 1.0
+        }
       },
       "points": [
         [0.3168, 0.6174],
@@ -116,7 +170,16 @@
         "coreName": "",
         "thirdParty": true,
         "source": "Notebookcheck Lab (Kirin 9030 / T93A 实测, 2026.12)",
-        "url": "https://www.notebookcheck.net/HiSilicon-Kirin-9030-Pro-Processor-Benchmarks-and-Specs.1249607.0.html"
+        "url": "https://www.notebookcheck.net/HiSilicon-Kirin-9030-Pro-Processor-Benchmarks-and-Specs.1249607.0.html",
+        "estimated": true,
+        "calibration": {
+          "donor": "麒麟 9030 Pro",
+          "donorCurveId": 15674,
+          "donorTest": "GB6",
+          "powerScale": 0.92,
+          "scoreScale": 0.88,
+          "powerClip": 1.0
+        }
       },
       "points": [
         [3.1096, 3926.0158],
@@ -160,7 +223,16 @@
         "coreName": "",
         "thirdParty": true,
         "source": "Notebookcheck Lab (Kirin 9030 / T93A 实测, 2026.12)",
-        "url": "https://www.notebookcheck.net/HiSilicon-Kirin-9030-Pro-Processor-Benchmarks-and-Specs.1249607.0.html"
+        "url": "https://www.notebookcheck.net/HiSilicon-Kirin-9030-Pro-Processor-Benchmarks-and-Specs.1249607.0.html",
+        "estimated": true,
+        "calibration": {
+          "donor": "麒麟 9030 Pro",
+          "donorCurveId": 15702,
+          "donorTest": "GB7",
+          "powerScale": 0.92,
+          "scoreScale": 0.88,
+          "powerClip": 1.0
+        }
       },
       "points": [
         [4.2872, 4532.0],
