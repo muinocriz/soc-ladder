@@ -11,21 +11,21 @@ export const REF_CHIP = '骁龙 8 Gen2';
 export const DIMS = [
   {
     label: '单核',
-    color: '#69ebc6',
+    color: 'var(--accent)',
     bands: [[0.6, 1.5], [1.5, 3.5], [3.5, 6.0]],
     midP: 2.0,
     desc: 'SPEC CPU 2026 单线程',
   },
   {
     label: '多核',
-    color: '#81aaff',
+    color: 'var(--blue)',
     bands: [[2.0, 3.5], [3.5, 6.5], [6.5, 12.0]],
     midP: 5.0,
     desc: 'Geekbench 多核',
   },
   {
     label: 'GPU',
-    color: '#f7be71',
+    color: 'var(--amber)',
     bands: [[1.5, 3.0], [3.0, 5.5], [5.5, 9.5]],
     midP: 4.5,
     desc: '3DMark Steel Nomad Light',
@@ -57,13 +57,13 @@ export const ANCHOR_NAMES = {
 };
 
 export const BRAND_COLORS = {
-  苹果: '#e6e9ef',
-  高通: '#ff6b6b',
-  联发科: '#f7be71',
-  小米: '#ff9d4d',
-  华为: '#ed9adb',
-  谷歌: '#81aaff',
-  三星: '#69ebc6',
+  苹果: 'var(--apple)',
+  高通: 'var(--danger)',
+  联发科: 'var(--amber)',
+  小米: 'var(--orange)',
+  华为: 'var(--pink)',
+  谷歌: 'var(--blue)',
+  三星: 'var(--accent)',
 };
 
 export const VIEWS = [

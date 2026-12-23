@@ -243,16 +243,16 @@ function initApp({ rawCurves, supplement }) {
         `<span>${r.n}${tags(r)}<small>${r.brand} · ${range}${srcHint}</small></span>` +
         `<span>${
           r.score
-            ? `<strong>${fmt(r.score)}</strong>${miss.length ? `<small style="color:#f7be71">缺 ${miss.join('/')}</small>` : ''}<i class=bar><em style="width:${Math.min(100, (100 * r.score) / top)}%;background:linear-gradient(90deg,#69ebc6,#81aaff,#f7be71)"></em></i>`
+            ? `<strong>${fmt(r.score)}</strong>${miss.length ? `<small style="color:var(--amber)">缺 ${miss.join('/')}</small>` : ''}<i class=bar><em style="width:${Math.min(100, (100 * r.score) / top)}%;background:linear-gradient(90deg,var(--accent),var(--blue),var(--amber))"></em></i>`
             : '<small>数据不足</small>'
         }</span>` +
         r.sub
           .map((d, i) => {
             const b = d.bands.map((x) => (x ? Math.round(x) : '—')).join('/');
             const star = d.hasSupp
-              ? '<span style="color:#d2b4ff;font-size:11px" title="含第三方锚点标定估算">*</span>'
+              ? '<span style="color:var(--purple);font-size:11px" title="含第三方锚点标定估算">*</span>'
               : '';
-            return `<span><span class=sub style="color:${state.w[i] > 0 ? '#f4f6fa' : '#5d6773'}">${fmt(d.s)}${star}</span><span class=tri>${b}</span><i class=bar><em style="width:${d.s ? (100 * d.s) / mx[i] : 0}%;background:${d.hasSupp ? '#c39bff' : DIMS[i].color}"></em></i></span>`;
+            return `<span><span class=sub style="color:${state.w[i] > 0 ? 'var(--text)' : 'var(--dim)'}">${fmt(d.s)}${star}</span><span class=tri>${b}</span><i class=bar><em style="width:${d.s ? (100 * d.s) / mx[i] : 0}%;background:${d.hasSupp ? 'var(--purple)' : DIMS[i].color}"></em></i></span>`;
           })
           .join('') +
         '</button>'
@@ -265,7 +265,7 @@ function initApp({ rawCurves, supplement }) {
     $('summary').innerHTML =
       `<b>${rows.length}</b> 颗具备所选评分维度、${state.useSupp ? '扩展排名（含估算）' : '原始实测来源排名'}` +
       (suppCnt
-        ? `（仅原始实测来源 <b>${rows.length - suppCnt}</b> 颗 + 含估算参与评分 <b style="color:#d2b4ff">${suppCnt}</b> 颗，带 <code>*</code> 维含估算）`
+        ? `（仅原始实测来源 <b>${rows.length - suppCnt}</b> 颗 + 含估算参与评分 <b style="color:var(--purple)">${suppCnt}</b> 颗，带 <code>*</code> 维含估算）`
         : '') +
       `　·　${partial.length} 颗缺项芯片列于下方`;
 
@@ -332,18 +332,18 @@ function initApp({ rawCurves, supplement }) {
 
     let g = '';
     for (let v = x0; v <= x1; v += stepX) {
-      g += `<line x1=${X(v)} x2=${X(v)} y1=${T} y2=${H - B} stroke="#1c232c"/><text x=${X(v)} y=${H - B + 16} fill="#7d8896" font-size=11 text-anchor=middle>${v}</text>`;
+      g += `<line x1=${X(v)} x2=${X(v)} y1=${T} y2=${H - B} stroke="var(--track)"/><text x=${X(v)} y=${H - B + 16} fill="var(--dim)" font-size=11 text-anchor=middle>${v}</text>`;
     }
     for (let v = y0; v <= y1; v += stepY) {
-      g += `<line x1=${L} x2=${W - Rr} y1=${Y(v)} y2=${Y(v)} stroke="#1c232c"/><text x=${L - 6} y=${Y(v) + 4} fill="#7d8896" font-size=11 text-anchor=end>${v}</text>`;
+      g += `<line x1=${L} x2=${W - Rr} y1=${Y(v)} y2=${Y(v)} stroke="var(--track)"/><text x=${L - 6} y=${Y(v) + 4} fill="var(--dim)" font-size=11 text-anchor=end>${v}</text>`;
     }
     g += `<line x1=${X(100)} x2=${X(100)} y1=${T} y2=${H - B} stroke="#69ebc644" stroke-dasharray="4 4"/><line x1=${L} x2=${W - Rr} y1=${Y(100)} y2=${Y(100)} stroke="#69ebc644" stroke-dasharray="4 4"/>`;
     if (isReg) {
       const d0 = Math.max(x0, y0);
       const d1 = Math.min(x1, y1);
-      g += `<line x1=${X(d0)} y1=${Y(d0)} x2=${X(d1)} y2=${Y(d1)} stroke="#81aaff55" stroke-dasharray="6 4"/><text x=${X(d1) - 6} y=${Y(d1) + 14} fill="#81aaff" font-size=11 text-anchor=end>1:1 频段均衡线</text>`;
+      g += `<line x1=${X(d0)} y1=${Y(d0)} x2=${X(d1)} y2=${Y(d1)} stroke="#81aaff55" stroke-dasharray="6 4"/><text x=${X(d1) - 6} y=${Y(d1) + 14} fill="var(--blue)" font-size=11 text-anchor=end>1:1 频段均衡线</text>`;
     }
-    g += `<text x=${W - Rr} y=${H - 4} fill="#a1adbb" font-size=12 text-anchor=end>${isReg ? '低+中频甜点能效指数 →' : 'CPU 综合指数 →'}</text><text x=6 y=13 fill="#a1adbb" font-size=12>↑ ${isReg ? '高频冲刺指数' : 'GPU 指数'}</text>`;
+    g += `<text x=${W - Rr} y=${H - 4} fill="var(--muted)" font-size=12 text-anchor=end>${isReg ? '低+中频甜点能效指数 →' : 'CPU 综合指数 →'}</text><text x=6 y=13 fill="var(--muted)" font-size=12>↑ ${isReg ? '高频冲刺指数' : 'GPU 指数'}</text>`;
 
     const placed = [];
     const circles = pts.map((r) => [X(gx(r)), Y(gy(r))]);
@@ -352,9 +352,9 @@ function initApp({ rawCurves, supplement }) {
       .forEach((r) => {
         const cx = X(gx(r));
         const cy = Y(gy(r));
-        const c = BRAND_COLORS[r.brand] || '#aaa';
+        const c = BRAND_COLORS[r.brand] || 'var(--dim)';
         const key = r.rank ? `f${rows.indexOf(r)}` : `p${partial.indexOf(r)}`;
-        g += `<g class=pt data-key="${key}"><title>${r.n}${r.sub.some((d) => d.hasSupp) ? ' [含模型估算]' : ''}　${isReg ? `甜点 ${fmt(gx(r))} · 冲刺 ${fmt(gy(r))}` : `CPU ${fmt(gx(r))} · GPU ${fmt(gy(r))}`}</title><circle cx=${cx} cy=${cy} r=5.8 fill="${r.full ? c : '#10141b'}" stroke="${r.sub.some((d) => d.hasSupp) ? '#c39bff' : c}" stroke-width=${r.sub.some((d) => d.hasSupp) ? 2.4 : 2} />`;
+        g += `<g class=pt data-key="${key}"><title>${r.n}${r.sub.some((d) => d.hasSupp) ? ' [含模型估算]' : ''}　${isReg ? `甜点 ${fmt(gx(r))} · 冲刺 ${fmt(gy(r))}` : `CPU ${fmt(gx(r))} · GPU ${fmt(gy(r))}`}</title><circle cx=${cx} cy=${cy} r=5.8 fill="${r.full ? c : 'var(--panel)'}" stroke="${r.sub.some((d) => d.hasSupp) ? 'var(--purple)' : c}" stroke-width=${r.sub.some((d) => d.hasSupp) ? 2.4 : 2} />`;
         const lbl = shortName(r.n);
         const tw = lbl.length * 6.6 + 6;
         const cands = [
@@ -379,7 +379,7 @@ function initApp({ rawCurves, supplement }) {
     const legend =
       Object.entries(BRAND_COLORS)
         .map(([b, c]) => `<span style="color:${c};margin-right:12px;font-size:12px">● ${b}</span>`)
-        .join('') + '<span style="color:#d2b4ff;font-size:12px">◯ 紫边 = 含模型估算</span>';
+        .join('') + '<span style="color:var(--purple);font-size:12px">◯ 紫边 = 含模型估算</span>';
     $('plot').innerHTML = `<svg viewBox="0 0 ${W} ${H}">${g}</svg><div>${legend}</div>`;
     $('plot').querySelectorAll('.pt[data-key]').forEach((el) => {
       el.onclick = () => showDetail(el.dataset.key);
@@ -435,7 +435,7 @@ function initApp({ rawCurves, supplement }) {
       list
         .map(
           (x) =>
-            `<button class=ash-item data-key="${x.key}"><div style="display:flex;justify-content:space-between;align-items:baseline"><b>${x.n}</b><span class="tag t-ash">裸峰 +${(x.top.gain * 100).toFixed(1)}%</span></div><small style="display:block;margin:4px 0">${x.top.label}：热上限 ${x.top.cap}W → 峰值 <b>${x.top.pmax.toFixed(1)}W</b>（超 <b>+${x.top.dw.toFixed(1)}W</b>）${x.top.kend ? ` · 末端 κ=${x.top.kend.toFixed(1)}×` : ''}</small><i class=bar><em style="width:${Math.min(100, x.top.gain * 280)}%;background:#ff8585"></em></i></button>`
+            `<button class=ash-item data-key="${x.key}"><div style="display:flex;justify-content:space-between;align-items:baseline"><b>${x.n}</b><span class="tag t-ash">裸峰 +${(x.top.gain * 100).toFixed(1)}%</span></div><small style="display:block;margin:4px 0">${x.top.label}：热上限 ${x.top.cap}W → 峰值 <b>${x.top.pmax.toFixed(1)}W</b>（超 <b>+${x.top.dw.toFixed(1)}W</b>）${x.top.kend ? ` · 末端 κ=${x.top.kend.toFixed(1)}×` : ''}</small><i class=bar><em style="width:${Math.min(100, x.top.gain * 280)}%;background:var(--danger)"></em></i></button>`
         )
         .join('') +
       '</div>';
@@ -470,23 +470,23 @@ function initApp({ rawCurves, supplement }) {
       if (a >= mx) return '';
       const x0 = X(a);
       const x1 = X(Math.min(mx, b));
-      return `<rect x=${x0} y=${T} width=${Math.max(0, x1 - x0)} height=${H - B - T} fill="${fill}"/><text x=${(x0 + x1) / 2} y=${T + 11} fill="#8fa0b5" font-size=9.5 text-anchor=middle>${lbl}</text>`;
+      return `<rect x=${x0} y=${T} width=${Math.max(0, x1 - x0)} height=${H - B - T} fill="${fill}"/><text x=${(x0 + x1) / 2} y=${T + 11} fill="var(--muted)" font-size=9.5 text-anchor=middle>${lbl}</text>`;
     };
     g += bandRect(l0, l1, '#69ebc60d', '低频能效') + bandRect(m0, m1, '#81aaff0f', '中频甜点') + bandRect(h0, effCap || mx, '#f7be710d', '高频冲刺');
     if (effCap && effCap < mx) g += bandRect(effCap, mx, '#ff6b6b12', '超热上限灰烬区');
     const step = mx <= 6 ? 1 : mx <= 14 ? 2 : mx <= 30 ? 5 : 10;
     for (let v = 0; v <= mx; v += step) {
-      g += `<line x1=${X(v)} x2=${X(v)} y1=${T} y2=${H - B} stroke="#1e252f"/><text x=${X(v)} y=${H - 7} fill="#7d8896" font-size=10.5 text-anchor=middle>${v}W</text>`;
+      g += `<line x1=${X(v)} x2=${X(v)} y1=${T} y2=${H - B} stroke="var(--track)"/><text x=${X(v)} y=${H - 7} fill="var(--dim)" font-size=10.5 text-anchor=middle>${v}W</text>`;
     }
     for (let k = 0; k <= 4; k++) {
       const v = (my / 4) * k;
-      g += `<line x1=${L} x2=${W - Rr} y1=${Y(v)} y2=${Y(v)} stroke="#1e252f"/><text x=${L - 5} y=${Y(v) + 3.5} fill="#7d8896" font-size=10 text-anchor=end>${v >= 100 ? Math.round(v) : v.toFixed(1)}</text>`;
+      g += `<line x1=${L} x2=${W - Rr} y1=${Y(v)} y2=${Y(v)} stroke="var(--track)"/><text x=${L - 5} y=${Y(v) + 3.5} fill="var(--dim)" font-size=10 text-anchor=end>${v >= 100 ? Math.round(v) : v.toFixed(1)}</text>`;
     }
     Bc.forEach((c) => {
       const path = 'M' + c.pts.map((p) => `${X(p[0]).toFixed(1)} ${Y(p[1]).toFixed(1)}`).join('L');
-      g += `<path d="${path}" fill=none stroke="#7d8797" stroke-width=1.6 stroke-dasharray="5 4" opacity=.82><title>${cmp} ${c.meta.coreName || ''}${c.meta?.thirdParty ? '（模型估算）' : '（原始实测来源）'}</title></path>`;
+      g += `<path d="${path}" fill=none stroke="var(--dim)" stroke-width=1.6 stroke-dasharray="5 4" opacity=.82><title>${cmp} ${c.meta.coreName || ''}${c.meta?.thirdParty ? '（模型估算）' : '（原始实测来源）'}</title></path>`;
     });
-    const palette = [e.thirdParty ? '#c39bff' : d.color, '#7ce0ff', '#ff9ec4', '#a8ffb2'];
+    const palette = [e.thirdParty ? 'var(--purple)' : d.color, 'var(--cyan)', 'var(--pink)', 'var(--green)'];
     A.forEach((c, ci) => {
       const col = palette[ci % palette.length];
       const path = 'M' + c.pts.map((p) => `${X(p[0]).toFixed(1)} ${Y(p[1]).toFixed(1)}`).join('L');
@@ -505,14 +505,14 @@ function initApp({ rawCurves, supplement }) {
       g += `<line x1=${X(x0)} y1=${Y(y0)} x2=${X(x1)} y2=${Y(y1)} stroke="${d.color}" stroke-width=1.6 stroke-dasharray="2 3"/>`;
     });
     e.switches.forEach(([x, y, c0, c1]) => {
-      g += `<circle cx=${X(x)} cy=${Y(y)} r=3.8 fill="#080a0e" stroke="#fff" stroke-width=1.5><title>核心接力切换 ${x.toFixed(2)}W：${c0} → ${c1}</title></circle>`;
+      g += `<circle cx=${X(x)} cy=${Y(y)} r=3.8 fill="var(--page)" stroke="var(--text)" stroke-width=1.5><title>核心接力切换 ${x.toFixed(2)}W：${c0} → ${c1}</title></circle>`;
     });
     if (e.pwall && e.pwall > l1 && e.pwall < e.pmax * 0.97) {
       const yw = evalEnv(e, e.pwall);
-      g += `<circle cx=${X(e.pwall)} cy=${Y(yw)} r=3.6 fill="#f7be71" stroke="#080a0e" stroke-width=1.2><title>κ=3 电压墙拐点 ${e.pwall.toFixed(2)}W</title></circle>`;
+      g += `<circle cx=${X(e.pwall)} cy=${Y(yw)} r=3.6 fill="var(--amber)" stroke="var(--page)" stroke-width=1.2><title>κ=3 电压墙拐点 ${e.pwall.toFixed(2)}W</title></circle>`;
     }
     if (effCap && effCap < mx) {
-      g += `<line x1=${X(effCap)} x2=${X(effCap)} y1=${T} y2=${H - B} stroke="#ff7a7a" stroke-dasharray="3 3"/><text x=${X(effCap) - 4} y=${H - B - 6} fill="#ff8a8a" font-size=10 text-anchor=end>热上限 ${effCap}W</text>`;
+      g += `<line x1=${X(effCap)} x2=${X(effCap)} y1=${T} y2=${H - B} stroke="var(--danger)" stroke-dasharray="3 3"/><text x=${X(effCap) - 4} y=${H - B - 6} fill="var(--danger)" font-size=10 text-anchor=end>热上限 ${effCap}W</text>`;
     }
     return `<svg viewBox="0 0 ${W} ${H}">${g}</svg>`;
   }
@@ -536,7 +536,7 @@ function initApp({ rawCurves, supplement }) {
     }</p>`;
 
     if (state.useSupp && sm) {
-      h += `<div class=supp-box><b>第三方跑分参考与模型估算溯源（${sm.missing}）</b> · 代表机型：${sm.devices}<br>${sm.evidence}<br><span style="color:#b8b0d0">实际生成参数：${sm.method}</span><br>数据来源：<a href="${sm.url}" target=_blank rel=noopener>↗ ${sm.source}（点击查看原始库）</a></div>`;
+      h += `<div class=supp-box><b>第三方跑分参考与模型估算溯源（${sm.missing}）</b> · 代表机型：${sm.devices}<br>${sm.evidence}<br><span style="color:var(--purple-text)">实际生成参数：${sm.method}</span><br>数据来源：<a href="${sm.url}" target=_blank rel=noopener>↗ ${sm.source}（点击查看原始库）</a></div>`;
     }
 
     h +=
@@ -554,7 +554,7 @@ function initApp({ rawCurves, supplement }) {
               : over
                 ? `<br>起点 <b>&lt;${over.pmin.toFixed(2)}W</b> 即超越 8G2 中频性能（省电 &gt;${Math.round((1 - over.pmin / over.refIsoP) * 100)}%）`
                 : '';
-          return `<div class=card><small style="color:${d.hasSupp ? '#d2b4ff' : DIMS[i].color}">${DIMS[i].label} · 权重 ${Math.round(wn[i] * 100)}%${d.hasSupp ? ' · 模型估算' : ''}</small><strong>${fmt(d.s)}</strong><small>${DIMS[i].desc}${isoLine}</small><div class=band3><div><span>低频 (${Math.round(pn[0] * 100)}%)</span><b>${fmt(d.bands[0])}</b></div><div><span>中频 (${Math.round(pn[1] * 100)}%)</span><b>${fmt(d.bands[1])}</b></div><div><span>高频 (${Math.round(pn[2] * 100)}%)</span><b>${fmt(d.bands[2])}</b></div></div></div>`;
+          return `<div class=card><small style="color:${d.hasSupp ? 'var(--purple)' : DIMS[i].color}">${DIMS[i].label} · 权重 ${Math.round(wn[i] * 100)}%${d.hasSupp ? ' · 模型估算' : ''}</small><strong>${fmt(d.s)}</strong><small>${DIMS[i].desc}${isoLine}</small><div class=band3><div><span>低频 (${Math.round(pn[0] * 100)}%)</span><b>${fmt(d.bands[0])}</b></div><div><span>中频 (${Math.round(pn[1] * 100)}%)</span><b>${fmt(d.bands[1])}</b></div><div><span>高频 (${Math.round(pn[2] * 100)}%)</span><b>${fmt(d.bands[2])}</b></div></div></div>`;
         })
         .join('') +
       '</div>';

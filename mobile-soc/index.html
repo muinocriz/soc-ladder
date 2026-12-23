@@ -4,20 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>归零 · 手机芯片 DVFS 全频段综合性能指数</title>
+  <script src="./js/theme.js"></script>
   <link rel="stylesheet" href="./css/style.css">
 </head>
 <body>
-  <header>
-    <div class="flex">
-      <a href="../index.html" style="text-decoration:none;font-size:13px;color:#9aa7b8;border:1px solid #2e3742;padding:4px 9px;border-radius:7px">← 数码天梯</a>
-      <b>归零 / RETURN0</b>
+  <header class="titlebar">
+    <h1>手机芯片全频段综合性能指数</h1>
+    <div class="title-actions">
+      <a class="gh" href="../index.html" title="返回数码天梯" aria-label="返回数码天梯">← <span class="repo-label">数码天梯</span></a>
     </div>
-    <small>SOC DVFS INDEX　·　2026.12.21</small>
-    <a href="./benchmarks.html">历史跑分与设备成绩 ↗</a>
-    <button id="update">检查更新</button>
   </header>
-
-  <h1>手机芯片全频段综合性能指数</h1>
+  <div class="page-meta"><b>归零 / RETURN0</b> <small>SOC DVFS INDEX　·　2026.12.21</small> <a href="./benchmarks.html">历史跑分与设备成绩 ↗</a> <button id="update">检查更新</button></div>
   <p class="muted">
     极客湾 DVFS 能效曲线 + 海外权威实验室（Notebookcheck / UL 3DMark / Geekbench）缺失项溯源补齐 ·
     <span id="counts">正在加载数据…</span> · 骁龙 8 Gen2 = 100
@@ -26,7 +23,7 @@
   <section>
     <div class="srcbar">
       <div>
-        <b style="color:#d2b4ff">近两年芯片缺失项补齐</b>　
+        <b style="color:var(--purple)">近两年芯片缺失项补齐</b>　
         <span class="muted">基于 Notebookcheck 欧洲实验室零售机数据库（2026.12）同基准同架构标定，原始 JSON 不掺杂，原 18 颗芯片分数零变动</span>
       </div>
       <div class="seg" id="srcmode"></div>
@@ -136,15 +133,15 @@
     </p>
     <div class="grid3">
       <div>
-        <b style="color:#69ebc6">① 低功率 · 近阈值低频区（<i>V</i> ≈ <i>V</i><sub>min</sub>）</b>
+        <b style="color:var(--accent)">① 低功率 · 近阈值低频区（<i>V</i> ≈ <i>V</i><sub>min</sub>）</b>
         电压接近底线，频率每提升 1%，功耗仅增加 0.6%–1.4%。主要由<b>小核/中核低频簇</b>（如 <code>C1-Pro</code>、<code>C2-Pro</code>、苹果 E 核）接管，决定日常滑动、IM 聊天与后台续航基本盘。
       </div>
       <div>
-        <b style="color:#81aaff">② 中功率 · 机身持续甜点区（<i>P</i> ∝ <i>f</i><sup>2~2.6</sup>）</b>
+        <b style="color:var(--blue)">② 中功率 · 机身持续甜点区（<i>P</i> ∝ <i>f</i><sup>2~2.6</sup>）</b>
         随频率爬升同步加压，是<b>高频中核与大核/超大核中频接力切换</b>的主战场，也是直板手机被动散热（整机 4–6 W）能长期稳帧不降频的真实能力区间。
       </div>
       <div>
-        <b style="color:#f7be71">③ 高功率 · 冲刺与电压墙灰烬区（<i>P</i> ∝ <i>f</i><sup>6~13</sup>）</b>
+        <b style="color:var(--amber)">③ 高功率 · 冲刺与电压墙灰烬区（<i>P</i> ∝ <i>f</i><sup>6~13</sup>）</b>
         逼近最高频 <i>f</i><sub>max</sub> 时撞上电压墙，实测末端边际代价 <i>κ</i> = d ln <i>P</i> / d ln <i>S</i> 高达 <b>6～13 倍</b>（每挤出 1% 频率多烧 6%–13% 功耗）。本算法默认在手机脉冲热上限（<code>6 / 12 / 9.5 W</code>）截断，滤除实验室灰烬刷分。
       </div>
     </div>

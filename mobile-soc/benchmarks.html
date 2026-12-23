@@ -4,17 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>归零 · 芯片历史跑分与设备成绩</title>
+  <script src="./js/theme.js"></script>
   <link rel="stylesheet" href="./css/style.css">
   <style>
-    .bench {display:grid;grid-template-columns:45px 2fr 1fr 1fr 1fr 1fr;gap:10px;align-items:center;width:100%;padding:14px 8px;text-align:right;border:0;border-radius:0;border-bottom:1px solid #272e39;background:none}
+    .bench {display:grid;grid-template-columns:45px 2fr 1fr 1fr 1fr 1fr;gap:10px;align-items:center;width:100%;padding:14px 8px;text-align:right;border:0;border-radius:0;border-bottom:1px solid var(--line);background:none}
     .bench span:nth-child(2) {text-align:left;overflow-wrap:anywhere}
-    button.bench:hover {background:#161c24}
-    #columns {position:sticky;top:0;background:#11161d}
-    .bench i {height:4px;display:block;margin-top:5px;background:#69ebc6;border-radius:3px}
+    button.bench:hover {background:var(--control)}
+    #columns {position:sticky;top:var(--header-height, 0px);background:var(--panel)}
+    .bench i {height:4px;display:block;margin-top:5px;background:var(--accent);border-radius:3px}
     .stats {display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:8px}
-    .stats div {padding:10px;background:#19202a;border-radius:9px}
+    .stats div {padding:10px;background:var(--control);border-radius:9px}
     .stats b {display:block;font-size:19px}
-    .device {display:grid;grid-template-columns:1fr 60px 60px;padding:8px 0;border-bottom:1px solid #27303b}
+    .device {display:grid;grid-template-columns:1fr 60px 60px;padding:8px 0;border-bottom:1px solid var(--line)}
     .device span {text-align:right}
     #filters {display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 10px}
     #filters input {flex:1;min-width:150px}
@@ -22,8 +23,13 @@
   </style>
 </head>
 <body>
-<header><a href="./index.html">← 手机芯片天梯</a><b>归零 / RETURN0</b><small>2026.12.23 快照</small></header>
-<h1>芯片历史跑分与设备成绩</h1>
+<header class="titlebar">
+    <h1>芯片历史跑分与设备成绩</h1>
+    <div class="title-actions">
+      <a class="gh" href="./index.html" title="返回手机芯片天梯" aria-label="返回手机芯片天梯">← <span class="repo-label">手机芯片天梯</span></a>
+    </div>
+  </header>
+  <div class="page-meta"><b>归零 / RETURN0</b> <small>2026.12.23 快照</small></div>
 <p id="counts" class="muted">正在读取极客湾与 Geekbench Browser 数据…</p>
 <p>同版本优先采用极客湾历史榜，其次为极客湾多核曲线最高点，缺项再用 Browser 设备中位数。</p>
 <div id="filters">

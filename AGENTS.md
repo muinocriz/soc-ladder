@@ -14,7 +14,8 @@ This repository follows a **zero-bundler, pure static multi-ladder hub** archite
 │   └── data.csv                # Source of truth for Apple Silicon data
 ├── mobile-soc/                 # 02: Mobile SoC DVFS Comprehensive Index
 │   ├── index.html              # Separated static entry (vanilla ES Modules)
-│   ├── css/style.css           # Standalone dark theme & responsive styles
+│   ├── css/style.css           # Responsive styles and light/dark themes
+│   ├── js/theme.js             # Shared mobile header, theme preference and GitHub link
 │   ├── js/config.js            # Regimes, presets, thermal caps, raw anchors, data URLs
 │   ├── js/engine.js            # Pure DOM-free 4-layer DVFS scoring engine (testable in Node.js)
 │   ├── js/app.js               # Async fetch loader, SVG analytics, detail modal, CSV/JSON export
