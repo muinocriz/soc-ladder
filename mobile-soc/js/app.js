@@ -571,6 +571,7 @@ function initApp({ rawCurves, supplement }) {
         .join('') +
       '</table>';
 
+    h += `<p><a href="./benchmarks.html?q=${encodeURIComponent(r.n)}">查询该芯片的历史跑分与 GB7 设备成绩 →</a></p>`;
     h += `<div class=flex style="margin-top:10px"><small>叠加对比芯片</small><select id=cmpSel>${[
       '<option value="">（不叠加）</option>',
       ...engine.names.filter((n) => n !== r.n).map((n) => `<option${n === cmp ? ' selected' : ''}>${n}</option>`),
