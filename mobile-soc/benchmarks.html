@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>归零 · 芯片历史跑分与设备成绩</title>
+  <link rel="stylesheet" href="./css/style.css">
+  <style>
+    .bench {display:grid;grid-template-columns:45px 2fr 1fr 1fr 1fr 1fr;gap:10px;align-items:center;width:100%;padding:14px 8px;text-align:right;border:0;border-radius:0;border-bottom:1px solid #272e39;background:none}
+    .bench span:nth-child(2) {text-align:left;overflow-wrap:anywhere}
+    button.bench:hover {background:#161c24}
+    #columns {position:sticky;top:0;background:#11161d}
+    .bench i {height:4px;display:block;margin-top:5px;background:#69ebc6;border-radius:3px}
+    .stats {display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:8px}
+    .stats div {padding:10px;background:#19202a;border-radius:9px}
+    .stats b {display:block;font-size:19px}
+    .device {display:grid;grid-template-columns:1fr 60px 60px;padding:8px 0;border-bottom:1px solid #27303b}
+    .device span {text-align:right}
+    #filters {display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 10px}
+    #filters input {flex:1;min-width:150px}
+    @media(max-width:670px){.bench{grid-template-columns:28px 1fr 65px 60px;gap:5px;font-size:12px;padding:12px 2px}.bench>*:nth-child(n+5){display:none}}
+  </style>
+</head>
+<body>
+<header><a href="./index.html">← 手机芯片天梯</a><b>归零 / RETURN0</b><small>2026.12.23 快照</small></header>
+<h1>芯片历史跑分与设备成绩</h1>
+<p id="counts" class="muted">正在读取极客湾与 Geekbench Browser 数据…</p>
+<p>同版本优先采用极客湾历史榜，其次为极客湾多核曲线最高点，缺项再用 Browser 设备中位数。</p>
+<div id="filters">
+  <input type="search" id="query" aria-label="搜索芯片或设备" placeholder="搜索芯片或设备，如 G99">
+  <select id="scope" aria-label="来源"><option>全部来源</option><option>双来源</option><option>极客湾收录</option><option>Browser 收录</option></select>
+  <select id="metric" aria-label="排序指标"></select>
+  <button id="export">导出 CSV</button>
+</div>
+<p class="muted" id="hint"></p>
+<details><summary>数据来源与计算口径</summary>
+<p>极客湾历史综合以骁龙 865 为 100，CPU 占 70%，GPU 占 30%。本页不参与主榜 DVFS 计算。WLE 为 3DMark Wild Life Extreme，GFX 单位为 FPS。CPU 能效取自历史 3–5 W 多核榜。</p>
+<p>GB7 补充数据取官方设备榜各条目单核、多核成绩的中位数，手机和平板均计入。同名不同配置可能分别列出。条目数不等于用户提交数。分数不可跨版本直接比较，也不能用于推算功耗。未收录的指标显示为 —。</p>
+<p id="links"></p></details>
+<div class="bench muted" id="columns"></div><main id="results"></main>
+<dialog id="popup"><form method="dialog"><button class="close">关闭</button></form><article id="content"></article></dialog>
+<script type="module" src="./js/browser.js"></script>
+</body></html>

@@ -124,3 +124,11 @@ python3 -m http.server 8080
 ## License
 
 MIT
+
+### 手机芯片历史跑分与设备成绩
+
+从手机天梯页顶部或芯片详情进入[历史跑分](mobile-soc/benchmarks.html)。2026-12-23 快照关联 245 个芯片条目，其中 92 个有双来源记录。包含手机、平板及极客湾历史榜的其他设备，不计入 DVFS 名次。
+
+- 同测试同版本优先采用[极客湾](https://socpk.com/)历史榜，缺少多核成绩时取该版本极客湾原始曲线的最高分。GB7 仍缺项时，取 [Android](https://browser.geekbench.com/android-benchmarks) 和 [iOS](https://browser.geekbench.com/ios-benchmarks) 设备榜条目中位数。GB7 单核不替代 SPEC。曲线最高点与设备榜汇总值的测试条件不同，详情与 CSV 标出来源。
+- 数据目录为 `mobile-soc/data/benchmarks/`。八份历史图表按官网 slug 命名，保留版本、列名与成绩。GB 和 WLE 取整数，其余保留至两位小数。缺失列与 GFX 1440p 的零值均按缺测处理。Browser 快照每行依次为设备、芯片原名、GB7 单核和多核，按同一设备条目标识或设备与芯片组合配对。437 条 Android、67 条 iOS，同名配置保留各自记录，不按用户提交数量加权。
+- 本页为静态快照。更新时分别替换对应数据文件，核对图表版本和设备榜 Geekbench 版本，再执行 `node mobile-soc/scripts/test_benchmarks.mjs`。芯片别名与优先级在 `mobile-soc/js/benchmarks.js`，不将不同版本的分数相互换算。
