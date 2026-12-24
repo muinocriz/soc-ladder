@@ -13,3 +13,6 @@ __pycache__/
 dist/
 *.tmp
 *.log
+
+# Local Remotion promo video workspace & renders
+promo-video/
